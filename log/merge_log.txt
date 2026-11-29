@@ -1,23 +1,26 @@
 [fq2.txt] 添加规则：16 条，重复规则：0 条
-[adguard_filter_1.txt] 添加规则：196058 条，重复规则：0 条
+[adguard_filter_1.txt] 添加规则：196194 条，重复规则：0 条
 [adguard_filter_2.txt] 添加规则：8562 条，重复规则：0 条
 [fqnovel-fxxk_ads.txt] 下载失败：404 Client Error: Not Found for url: https://gcore.jsdelivr.net/gh/changzhaoCZ/fqnovel-adrules@refs/heads/main/fqnovel-fxxk_ads
 [qimao-ads.txt] 添加规则：17 条，重复规则：0 条
-[b_ads.txt] 下载失败：404 Client Error: Not Found for url: https://gcore.jsdelivr.net/gh/changzhaoCZ/fqnovel-adrules@refs/heads/main/b_ads
-[aiqiyi.txt] 下载失败：404 Client Error: Not Found for url: https://gcore.jsdelivr.net/gh/changzhaoCZ/fqnovel-adrules@refs/heads/main/aiqiyi
-[genery_rules.txt] 下载失败：404 Client Error: Not Found for url: https://gcore.jsdelivr.net/gh/changzhaoCZ/fqnovel-adrules@refs/heads/main/genery_rules
-[xmlyjsb.txt] 下载失败：404 Client Error: Not Found for url: https://gcore.jsdelivr.net/gh/changzhaoCZ/fqnovel-adrules@refs/heads/main/xmlyjsb
-[dns.txt] 添加规则：40705 条，重复规则：81301 条
-[ADgk.txt] 添加规则：8622 条，重复规则：532 条
+[b_ads.txt] 添加规则：6 条，重复规则：0 条
+[aiqiyi.txt] 添加规则：17 条，重复规则：0 条
+[genery_rules.txt] 添加规则：6175 条，重复规则：700 条
+[xmlyjsb.txt] 添加规则：4 条，重复规则：6 条
+[dns.txt] 添加规则：40046 条，重复规则：81960 条
+[ADgk.txt] 添加规则：8538 条，重复规则：616 条
 [AWAvenue-Ads-Rule-hosts.txt] 添加规则：1958 条，重复规则：0 条
-[rules.txt] 添加规则：169 条，重复规则：145 条
+[rules.txt] 添加规则：164 条，重复规则：150 条
 [bad_apple.txt] 添加规则：5 条，重复规则：0 条
-[anti-ad.txt] 添加规则：10743 条，重复规则：85715 条
+[anti-ad.txt] 添加规则：10635 条，重复规则：83792 条
 [whitelist.txt] 添加规则：764 条，重复规则：31 条
 
-⚠️ 去重规则总数：106915 条
+⚠️ 去重规则总数：108061 条
 
 🧾 被去重的规则（展示前 50 条）：
+.top/gluinfo.php?s=$third-party
+.xyz:*/bug?*=$third-party
+:800*/d/*n=$third-party
 @@||*.keydelivery.mediaservices.windows.net^
 @@||*.microsoft.com^
 @@||*.sharepointonline.com^
@@ -46,6 +49,8 @@
 @@||updates-http.cdn-apple.com^$important
 @@||updates.cdn-apple.com^$important
 [Adblock Plus 2.0]
+baidu.com###qtqy_container
+bing.com,cn.bing.net##.pa_sb
 ||*.dns-detect.alicdn.com^
 ||*.dns.cross.gt^
 ||*.exaapi.com^
@@ -63,9 +68,4 @@
 ||002777.xyz^
 ||003store.com^
 ||00427011ae.com^
-||005ad66f1d.com^
-||007bq3y7e5.com^
-||009f45b51c.com^
-||00a39e6dfd.com^
-||00a4722597.com^
-...（共 106915 条，已省略）
+...（共 108061 条，已省略）

@@ -31,8 +31,10 @@ sudo bash <(wget -qO- https://raw.githubusercontent.com/Star7-Files-Hub/Files/ma
 wget -qO /tmp/node-deploy.sh https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/sh/deploy.sh
 sudo bash /tmp/node-deploy.sh
 
-# 只看信息 / 帮助，不需要 root
-bash /tmp/node-deploy.sh --info
+# 只看信息，不会重装节点；读取部署密钥需要 root
+sudo bash /tmp/node-deploy.sh --info
+sudo bash /tmp/node-deploy.sh --info-full
+# 帮助不需要 root
 bash /tmp/node-deploy.sh --help
 ```
 
@@ -174,6 +176,10 @@ apk add --no-cache bash
 
 交互模式下会依次询问节点地址、各协议端口、伪装域名/SNI、Snell 引擎与混淆、AnyTLS 安全类型、Nowhere 客户端类型、SOCKS5 用户名密码与 UDP 开关、MTProto 的 FakeTLS 伪装域名与并发数等。
 
+菜单 **10** 和 `--info` 展示所有已保存完整配置的协议，**不再受最后一次部署模式限制**。例如先装 VLESS、再装 MTProto，两个节点都会显示。这里展示的是保存的连接配置，不表示服务一定正在运行，也不扫描其它脚本安装的节点。
+
+默认仅保留连接参数和导入链接（Snell 保留 Surge / Stash 配置行）；省略部署模式、配置路径、MTProto 并发上限和重复客户端配置。需要完整配置或二维码时使用 `--info-full`；未安装 `qrencode` 时安静跳过二维码。交互终端查看完信息后按任意键返回菜单。
+
 ---
 
 ## 4. 非交互示例
@@ -295,7 +301,7 @@ sudo bash deploy.sh --mode mtproto --address 1.2.3.4 \
 ```
 
 - `--mtproto-domain` 是 FakeTLS 伪装域名，会编码进 secret；建议用大站域名。
-- 部署完成后 `--info` 会输出 `t.me` 一键导入链接、`tg://` 链接和二维码。
+- 部署完成后及 `--info` 默认输出 `t.me` 一键导入链接；`--info-full` 额外输出 `tg://` 链接和二维码（需 `qrencode`）。
 
 ### 4.9 自由组合：VLESS + SOCKS5 + MTProto
 
@@ -331,7 +337,8 @@ sudo bash deploy.sh --mode all --address 1.2.3.4 -y --force
 ### 4.11 查看信息 / 卸载 / 启用 BBR
 
 ```bash
-sudo bash deploy.sh --info
+sudo bash deploy.sh --info        # 所有已配置节点，精简输出
+sudo bash deploy.sh --info-full   # 完整客户端配置和二维码
 sudo bash deploy.sh --uninstall
 
 # 部署后已自动启用 BBR；这里可以单独再执行一次（幂等）
@@ -421,7 +428,8 @@ MTProto（mtg v2，Telegram 代理）：
     --bbr                        立即启用 BBR（默认部署后已自动启用）
     --no-bbr                     不自动启用 BBR
     --no-firewall                不自动放行防火墙端口
-    --info                       查看当前节点信息
+    --info                       查看所有已配置节点（精简）
+    --info-full                  查看完整客户端配置和二维码
     --uninstall                  卸载所有组件
 -f, --force                      端口占用/重装时不再询问
 -y, --yes, --non-interactive     非交互模式
@@ -469,7 +477,7 @@ Snell = snell, node.example.com, 8443, psk=YOUR_PSK, obfs=tls, obfs-host=www.bin
 
 ### 6.4 AnyTLS
 
-`--info` 会同时输出 Surge 配置、sing-box 客户端配置和分享链接：
+`--info` 默认输出连接参数和分享链接；`--info-full` 还会输出 Surge 配置和 sing-box 客户端配置：
 
 ```text
 # Surge（tls 模式）
@@ -500,7 +508,7 @@ Surge 只支持 AnyTLS 标准 TLS，不支持 AnyTLS Reality。
 
 ### 6.5 Nowhere
 
-`--info` 会输出 Portal URL、Anywhere 链接和 Vector 链接：
+`--info` 按部署时选择的客户端输出 Anywhere / Vector 链接；`--info-full` 还会输出服务端 Portal URL：
 
 ```text
 Portal URL : portal://KEY@*:2077?tls=1&morph=0
@@ -523,7 +531,17 @@ Surge 目前不支持 Nowhere / Vector。
 
 ### 6.6 SOCKS5
 
-`--info` 会同时输出分享链接、Clash.Meta 配置和 sing-box 出站配置：
+`--info` 默认输出连接参数和两条链接：通用 `socks5://` 链接，以及 Telegram 一键导入链接（`https://t.me/socks?...`）。`--info-full` 还会输出 Clash.Meta 配置和 sing-box 出站配置。
+
+Telegram 链接遵循[官方 SOCKS5 导入格式](https://core.telegram.org/api/links#socks5-proxy-links)，自动包含已保存的地址、端口和 URL 编码后的账号密码；无认证节点不携带 `user` / `pass` 参数。两条链接都含连接凭据时，请勿公开分享。
+
+Telegram 链接示例：
+
+```text
+https://t.me/socks?server=node.example.com&port=1080&user=YOUR_USER&pass=YOUR_PASSWORD
+```
+
+通用链接：
 
 ```text
 socks5://socksuser:PASSWORD@node.example.com:1080#node-deploy-socks5
@@ -560,7 +578,7 @@ proxies:
 
 ### 6.7 MTProto（mtg）
 
-`--info` 会输出 `t.me` 一键导入链接、`tg://` 链接和二维码：
+`--info` 默认只输出端口、FakeTLS 域名和 `t.me` 一键导入链接；`--info-full` 还会输出 Secret、并发上限、`tg://` 链接和二维码（需 `qrencode`）。链接中的 `server` / `port` 始终使用保存的节点地址和端口，不依赖 `mtg access` 是否识别到公网地址：
 
 ```text
 https://t.me/proxy?server=node.example.com&port=443&secret=ee0123456789abcdef0123456789abcdef7777772e636c6f7564666c6172652e636f6d
@@ -570,7 +588,7 @@ tg://proxy?server=node.example.com&port=443&secret=ee0123456789abcdef0123456789a
 
 - 手机上点开 `https://t.me/proxy?...` 链接，Telegram 会弹出「启用代理」确认框，确认即添加完成。
 - 也可以把 `tg://` 链接发到 Telegram 的「Saved Messages」，点开同样能添加代理。
-- 桌面端 Telegram 可以扫 `--info` 输出的二维码。
+- 已安装 `qrencode` 时，可以扫 `--info-full` 输出的二维码。
 - `secret` 以 `ee` 开头表示 FakeTLS 模式，伪装域名已经编码在 secret 里，端口和 secret 必须完全照抄。
 
 ---

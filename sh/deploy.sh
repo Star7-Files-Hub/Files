@@ -37,7 +37,7 @@ set -Eeuo pipefail
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${PATH}"
 
 SCRIPT_NAME="node-deploy"
-SCRIPT_VERSION="1.4.0"
+SCRIPT_VERSION="1.4.2"
 
 # ---------------------------------------------------------------------------
 # 可被环境变量覆盖的路径
@@ -52,6 +52,7 @@ SNELL_BIN="${SNELL_BIN:-/usr/local/bin/snell-server}"
 MODE=""
 MODE_CLI="false"
 ACTION=""
+INFO_FULL="false"
 NODE_ADDRESS=""
 CORE=""
 VLESS_PORT=""
@@ -595,7 +596,15 @@ url_encode() {
   if command_exists python3; then
     python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$s"
   else
-    printf '%s' "$s" | sed -e 's/%/%25/g' -e 's/ /%20/g' -e 's/#/%23/g' -e 's/&/%26/g' -e 's/?/%3F/g'
+    # 最小化系统未必安装 Python；逐字节编码也能正确处理 base64 secret 中的 + / =。
+    local LC_ALL=C i char
+    for ((i = 0; i < ${#s}; i++)); do
+      char="${s:i:1}"
+      case "$char" in
+        [a-zA-Z0-9.~_-]) printf '%s' "$char" ;;
+        *) printf '%%%02X' "'$char" ;;
+      esac
+    done
   fi
 }
 
@@ -2615,33 +2624,27 @@ deploy_mtproto() {
   fi
 }
 
-# 生成客户端链接：优先用 mtg 自己的 access 输出（secret 编码最准确）
+# mtg access 在未识别到公网地址时也可能返回非空但缺 server 的链接。
+# 只复用它编码后的 secret；连接地址和端口始终使用已保存的部署参数。
 generate_mtproto_tg() {
-  local tg="" host
+  local tg="" host secret
+  host="$(url_encode "${NODE_ADDRESS:-<服务器IP>}")"
+  secret="$(url_encode "$MTG_SECRET")"
   if [[ -x "$MTG_BIN" && -f "$MTG_CONFIG" && "$DRY_RUN" != "true" ]]; then
     tg="$("$MTG_BIN" access "$MTG_CONFIG" 2>/dev/null \
       | grep -m1 '"tg_url"' \
       | sed -E 's/.*"tg_url": *"([^"]+)".*/\1/' || true)"
+    if [[ "$tg" == tg://proxy\?* && "$tg" =~ [\?\&]secret=([^\&\#]+) ]]; then
+      secret="${BASH_REMATCH[1]}"
+    fi
   fi
-  if [[ -z "$tg" ]]; then
-    host="${NODE_ADDRESS:-<服务器IP>}"
-    tg="tg://proxy?server=${host}&port=${MTG_PORT}&secret=${MTG_SECRET}"
-  fi
-  printf '%s\n' "$tg"
+  printf 'tg://proxy?server=%s&port=%s&secret=%s\n' "$host" "$MTG_PORT" "$secret"
 }
 
 generate_mtproto_tme() {
-  local tme="" tg
-  if [[ -x "$MTG_BIN" && -f "$MTG_CONFIG" && "$DRY_RUN" != "true" ]]; then
-    tme="$("$MTG_BIN" access "$MTG_CONFIG" 2>/dev/null \
-      | grep -m1 '"tme_url"' \
-      | sed -E 's/.*"tme_url": *"([^"]+)".*/\1/' || true)"
-  fi
-  if [[ -z "$tme" ]]; then
-    tg="$(generate_mtproto_tg)"
-    tme="${tg/tg:\/\/proxy/https:\/\/t.me\/proxy}"
-  fi
-  printf '%s\n' "$tme"
+  local tg
+  tg="$(generate_mtproto_tg)"
+  printf '%s\n' "${tg/tg:\/\/proxy/https:\/\/t.me\/proxy}"
 }
 
 # ---------------------------------------------------------------------------
@@ -2824,11 +2827,21 @@ generate_nowhere_vector() {
 
 generate_socks5_uri() {
   local auth="" host
-  host="${NODE_ADDRESS:-<服务器IP>}"
+  host="$(format_host_for_url "${NODE_ADDRESS:-<服务器IP>}")"
   if [[ "$SOCKS_NO_AUTH" != "true" ]]; then
     auth="$(url_encode "$SOCKS_USER"):$(url_encode "$SOCKS_PASS")@"
   fi
   printf 'socks5://%s%s:%s#node-deploy-socks5\n' "$auth" "$host" "$SOCKS_PORT"
+}
+
+# Telegram 官方 SOCKS5 导入格式；无认证时省略可选的 user / pass。
+generate_socks5_tme() {
+  local host auth=""
+  host="$(url_encode "${NODE_ADDRESS:-<服务器IP>}")"
+  if [[ "$SOCKS_NO_AUTH" != "true" ]]; then
+    auth="&user=$(url_encode "$SOCKS_USER")&pass=$(url_encode "$SOCKS_PASS")"
+  fi
+  printf 'https://t.me/socks?server=%s&port=%s%s\n' "$host" "$SOCKS_PORT" "$auth"
 }
 
 generate_socks5_clash() {
@@ -2865,113 +2878,142 @@ show_qr() {
   local link="$1"
   if command_exists qrencode; then
     qrencode -t ANSIUTF8 "$link" || true
-  else
-    warn "未安装 qrencode，跳过二维码"
   fi
 }
 
+# MODE 仅表示最近一次部署的选择，不能用来筛选已经部署过的其它协议。
+# 用保存的端口和凭据判断是否有可展示的节点，避免只凭默认值显示未部署协议。
+node_is_configured() {
+  case "$1" in
+    vless)   [[ -n "$VLESS_PORT" && -n "$VLESS_UUID" && -n "$VLESS_PUBLIC_KEY" ]] ;;
+    snell)   [[ -n "$SNELL_PORT" && -n "$SNELL_PSK" ]] ;;
+    anytls)  [[ -n "$ANYTLS_PORT" && -n "$ANYTLS_PASSWORD" ]] ;;
+    nowhere) [[ -n "$NOWHERE_PORT" && -n "$NOWHERE_KEY" ]] ;;
+    socks5)  [[ -n "$SOCKS_PORT" && ( "$SOCKS_NO_AUTH" == "true" || ( -n "$SOCKS_USER" && -n "$SOCKS_PASS" ) ) ]] ;;
+    mtproto) [[ -n "$MTG_PORT" && -n "$MTG_SECRET" ]] ;;
+    *) return 1 ;;
+  esac
+}
+
 show_info() {
+  local full="${1:-$INFO_FULL}" protocol configured="false"
   load_config || true
   echo
   echo "==================== 节点信息 ===================="
   echo "节点地址 : ${NODE_ADDRESS:-<未配置>}"
-  echo "部署模式 : ${MODE:-<未配置>}"
-  echo "配置文件 : ${CONFIG_FILE}"
+  if [[ "$full" == "true" ]]; then
+    echo "配置文件 : ${CONFIG_FILE}"
+  fi
+  for protocol in vless snell anytls nowhere socks5 mtproto; do
+    if node_is_configured "$protocol"; then
+      configured="true"
+      break
+    fi
+  done
+  if [[ "$configured" != "true" ]]; then
+    echo "未找到已保存的完整节点配置。"
+    echo "=================================================="
+    return 0
+  fi
 
-  if mode_includes vless; then
+  if node_is_configured vless; then
     echo
     info "--- VLESS-Reality ---"
-    echo "核心       : ${CORE}"
     echo "端口       : ${VLESS_PORT}"
     echo "UUID       : ${VLESS_UUID}"
-    echo "SNI/伪装域名: ${VLESS_SNI}"
-    echo "目标端口   : ${VLESS_DEST_PORT}"
-    echo "Flow       : ${VLESS_FLOW}"
+    echo "SNI        : ${VLESS_SNI}"
     echo "PublicKey  : ${VLESS_PUBLIC_KEY}"
     echo "ShortId    : ${VLESS_SHORT_ID}"
-    echo
+    if [[ "$full" == "true" ]]; then
+      echo "核心       : ${CORE}"
+      echo "目标端口   : ${VLESS_DEST_PORT}"
+      echo "Flow       : ${VLESS_FLOW}"
+    fi
     echo "分享链接："
     local link
     link="$(generate_vless_link)"
     echo "$link"
-    echo
-    show_qr "$link"
+    if [[ "$full" == "true" ]]; then
+      show_qr "$link"
+    fi
   fi
 
-  if mode_includes snell; then
+  if node_is_configured snell; then
     echo
     info "--- Snell ---"
-    echo "服务端     : ${SNELL_ENGINE}"
     echo "版本       : ${SNELL_VERSION}"
     echo "端口       : ${SNELL_PORT}"
     echo "PSK        : ${SNELL_PSK}"
     echo "Obfs       : ${SNELL_OBFS}"
-    echo "Obfs Host  : ${SNELL_DOMAIN}"
-    if [[ "$SNELL_ENGINE" == "singbox" ]]; then
-      echo
-      echo "sing-box 客户端配置："
-      generate_snell_singbox
+    if [[ "$SNELL_OBFS" != "none" ]]; then
+      echo "Obfs Host  : ${SNELL_DOMAIN}"
     fi
-    echo
     echo "Surge / Stash 配置："
     generate_snell_surge
-    echo
-    echo "Clash.Meta 配置："
-    generate_snell_clash
+    if [[ "$full" == "true" ]]; then
+      echo "服务端     : ${SNELL_ENGINE}"
+      if [[ "$SNELL_ENGINE" == "singbox" ]]; then
+        echo
+        echo "sing-box 客户端配置："
+        generate_snell_singbox
+      fi
+      echo
+      echo "Clash.Meta 配置："
+      generate_snell_clash
+    fi
   fi
 
-  if mode_includes anytls; then
+  if node_is_configured anytls; then
     echo
     info "--- AnyTLS ---"
     echo "安全类型   : ${ANYTLS_SECURITY}"
     echo "端口       : ${ANYTLS_PORT}"
-    echo "用户名     : ${ANYTLS_USER}"
     echo "密码       : ${ANYTLS_PASSWORD}"
     echo "SNI        : ${ANYTLS_SNI}"
     if [[ "$ANYTLS_SECURITY" == "reality" ]]; then
       echo "PublicKey  : ${ANYTLS_PUBLIC_KEY}"
       echo "ShortId    : ${ANYTLS_SHORT_ID}"
     fi
-    echo
-    echo "Surge 配置："
-    generate_anytls_surge
-    echo
-    echo "sing-box 客户端配置："
-    generate_anytls_singbox
-    echo
     echo "分享链接："
     generate_anytls_uri
+    if [[ "$full" == "true" ]]; then
+      echo "用户名     : ${ANYTLS_USER}"
+      echo
+      echo "Surge 配置："
+      generate_anytls_surge
+      echo
+      echo "sing-box 客户端配置："
+      generate_anytls_singbox
+    fi
   fi
 
-  if mode_includes nowhere && [[ -n "$NOWHERE_KEY" ]]; then
-    build_nowhere_portal
+  if node_is_configured nowhere; then
     echo
     info "--- Nowhere ---"
-    echo "版本       : ${NOWHERE_VERSION}"
     echo "端口       : ${NOWHERE_PORT} (TCP+UDP)"
     echo "共享密钥   : ${NOWHERE_KEY}"
     echo "TLS        : ${NOWHERE_TLS}"
     echo "Morph      : ${NOWHERE_MORPH}"
-    echo "客户端     : ${NOWHERE_CLIENT}"
-    echo "Portal URL : ${NOWHERE_PORTAL}"
-    echo
     if [[ "$NOWHERE_CLIENT" == "anywhere" || "$NOWHERE_CLIENT" == "both" ]]; then
       echo "Anywhere 导入链接："
       generate_nowhere_anywhere
-      echo
     fi
     if [[ "$NOWHERE_CLIENT" == "vector" || "$NOWHERE_CLIENT" == "both" ]]; then
       echo "Native Vector 链接："
       generate_nowhere_vector
-      echo
-      echo "客户端命令（Vector 客户端）："
-      echo "  nowhere '$(generate_nowhere_vector)'"
     fi
-    if [[ "$NOWHERE_CLIENT" == "anywhere" ]]; then
-      echo "请使用 Anywhere 客户端导入上面的 nowhere:// 链接。"
+    if [[ "$full" == "true" ]]; then
+      build_nowhere_portal
+      echo "版本       : ${NOWHERE_VERSION}"
+      echo "客户端     : ${NOWHERE_CLIENT}"
+      echo "Portal URL : ${NOWHERE_PORTAL}"
+      if [[ "$NOWHERE_CLIENT" == "vector" || "$NOWHERE_CLIENT" == "both" ]]; then
+        echo "客户端命令（Vector 客户端）："
+        echo "  nowhere '$(generate_nowhere_vector)'"
+      fi
     fi
   fi
-  if mode_includes socks5 && [[ -n "$SOCKS_PORT" ]]; then
+  if node_is_configured socks5; then
     echo
     info "--- SOCKS5 ---"
     echo "端口       : ${SOCKS_PORT}（$([[ "$SOCKS_UDP" == "true" ]] && echo TCP+UDP || echo TCP)）"
@@ -2981,42 +3023,45 @@ show_info() {
       echo "用户名     : ${SOCKS_USER}"
       echo "密码       : ${SOCKS_PASS}"
     fi
-    echo
-    echo "分享链接："
+    echo "通用 SOCKS5 链接："
     local suri
     suri="$(generate_socks5_uri)"
     echo "$suri"
-    echo
-    show_qr "$suri"
-    echo
-    echo "Clash.Meta 配置："
-    generate_socks5_clash
-    echo
-    echo "sing-box 出站配置："
-    generate_socks5_singbox
+    echo "Telegram 一键导入："
+    generate_socks5_tme
+    if [[ "$full" == "true" ]]; then
+      show_qr "$suri"
+      echo
+      echo "Clash.Meta 配置："
+      generate_socks5_clash
+      echo
+      echo "sing-box 出站配置："
+      generate_socks5_singbox
+    fi
   fi
 
-  if mode_includes mtproto && [[ -n "$MTG_PORT" ]]; then
+  if node_is_configured mtproto; then
     echo
     info "--- MTProto (mtg) ---"
     echo "端口       : ${MTG_PORT}/tcp"
     echo "FakeTLS    : ${MTG_FAKETLS_DOMAIN}"
-    echo "Secret     : ${MTG_SECRET}"
-    echo "并发上限   : ${MTG_CONCURRENCY}"
-    echo
-    echo "Telegram 一键导入（点开或粘贴到浏览器/Telegram）："
-    generate_mtproto_tme
-    echo
-    echo "tg:// 链接："
     local mtg_link
     mtg_link="$(generate_mtproto_tg)"
-    echo "$mtg_link"
-    echo
-    show_qr "$mtg_link"
-    echo
-    echo "提示：手机上用 Telegram 打开上面的 t.me 链接即可添加代理；桌面端可扫二维码。"
+    echo "Telegram 导入链接："
+    echo "${mtg_link/tg:\/\/proxy/https:\/\/t.me\/proxy}"
+    if [[ "$full" == "true" ]]; then
+      echo "Secret     : ${MTG_SECRET}"
+      echo "并发上限   : ${MTG_CONCURRENCY}"
+      echo "tg:// 链接："
+      echo "$mtg_link"
+      show_qr "$mtg_link"
+    fi
   fi
 
+  if [[ "$full" != "true" ]]; then
+    echo
+    echo "完整客户端配置 / 二维码：使用 --info-full"
+  fi
   echo "=================================================="
 }
 
@@ -3292,6 +3337,9 @@ interactive_menu() {
         ;;
       10)
         show_info
+        if [[ -t 0 ]]; then
+          pause_any_key
+        fi
         ;;
       11)
         enable_bbr
@@ -3407,7 +3455,8 @@ MTProto（mtg v2，Telegram 代理）：
       --bbr                       立即启用 BBR（默认部署后已自动启用）
       --no-bbr                    不自动启用 BBR
       --no-firewall               不自动放行防火墙端口
-      --info                      查看当前节点信息
+      --info                      查看所有已配置节点（精简）
+      --info-full                 查看完整客户端配置和二维码
       --uninstall                 卸载所有组件
   -f, --force                     端口占用/重装时不再询问
   -y, --yes                       非交互模式，所有未指定项使用默认值
@@ -3629,6 +3678,8 @@ parse_args() {
         NO_FIREWALL="true"; shift ;;
       --info)
         ACTION="info"; shift ;;
+      --info-full)
+        ACTION="info"; INFO_FULL="true"; shift ;;
       --uninstall)
         ACTION="uninstall"; shift ;;
       --reinstall)
@@ -3786,4 +3837,6 @@ main() {
   show_info
 }
 
-main "$@"
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  main "$@"
+fi

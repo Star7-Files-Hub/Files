@@ -12,7 +12,7 @@
 
 ## 分国家 / 地区单独成集的说明
 
-- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**——Anywhere 没法按单个视频分地区，只能二选一：平时关掉港澳台集（或把它放在大陆集下面）走直连；要看港澳台限定番时，把港澳台集指派好并拖到大陆集**上面**，此时哔哩哔哩整体走港澳台代理。
+- **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派换地区——指派 DIRECT 是大陆版，指派香港/台湾节点看港澳台限定番，指派东南亚节点用 Bstation（`bilibili.tv`）。这与 ClashMeta 配置里一个 BiliBili 规则集 + 一个 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致。域名表按 blackmatrix7 的单份 BiliBili 集，未收其几十个精确 PCDN 主机名（ourdvsss / ksyungslb）和 PROCESS-NAME 条目（Anywhere 不支持）。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独一份走代理。TikTok 按出口 IP 定地区，所以给 TikTok 集指派哪个地区的节点，它就是哪个地区，这就是它不并入境外合集的原因。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
 
@@ -446,52 +446,87 @@
   - `2, tiktokshop.com`（域名后缀）
   - `2, tiktokglobalshop.com`（域名后缀）
 
-### bilibili-cn-direct.arrs
+### bilibili.arrs
 
-- 集内名称：Bilibili CN Direct
-- 走法：直连 DIRECT（routing=1）
-- 用途：哔哩哔哩中国大陆主站
-- 规则数：11
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili-cn-direct.arrs`
-- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili-cn-direct.arrs`
+- 集内名称：Bilibili
+- 走法：可切换（routing=0，订阅后在 App > Routing 指派：DIRECT=大陆，香港/台湾节点=港澳台番，东南亚节点=Bstation，换指派即换地区）
+- 用途：哔哩哔哩全域合并集，对应 ClashMeta 的 📺 哔哩哔哩选择组（香港/台湾/DIRECT）
+- 规则数：72
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili.arrs`
+- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili.arrs`
 - 全部规则：
   - `2, bilibili.com`（域名后缀）
   - `2, bilibili.cn`（域名后缀）
+  - `2, bilibili.cc`（域名后缀）
+  - `2, bilibili.co`（域名后缀）
+  - `2, bilibili.net`（域名后缀）
+  - `2, bilibili.tv`（域名后缀）
   - `2, biliapi.com`（域名后缀）
   - `2, biliapi.net`（域名后缀）
   - `2, bilivideo.com`（域名后缀）
   - `2, bilivideo.cn`（域名后缀）
+  - `2, bilivideo.net`（域名后缀）
   - `2, hdslb.com`（域名后缀）
+  - `2, hdslb.net`（域名后缀）
+  - `2, hdslb.org`（域名后缀）
   - `2, b23.tv`（域名后缀）
   - `2, acgvideo.com`（域名后缀）
+  - `2, acg.tv`（域名后缀）
   - `2, biliimg.com`（域名后缀）
   - `2, biligame.com`（域名后缀）
-
-### bilibili-sea-proxy.arrs
-
-- 集内名称：Bilibili SEA Bstation Proxy
-- 走法：代理 PROXY（routing=0，手动指派到东南亚节点，如 SG/VN/ID/TH）
-- 用途：哔哩哔哩国际版 / Bstation（东南亚）
-- 规则数：4
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili-sea-proxy.arrs`
-- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili-sea-proxy.arrs`
-- 全部规则：
-  - `2, bilibili.tv`（域名后缀）
-  - `2, bstarstatic.com`（域名后缀）
+  - `2, biligame.cn`（域名后缀）
+  - `2, biligame.co`（域名后缀）
+  - `2, biligame.net`（域名后缀）
+  - `2, bilibiligame.cn`（域名后缀）
+  - `2, bilibiligame.co`（域名后缀）
+  - `2, bilibiligame.net`（域名后缀）
+  - `2, bilibilipay.cn`（域名后缀）
+  - `2, bilibilipay.com`（域名后缀）
+  - `2, bilicdn1.com`（域名后缀）
+  - `2, bilicdn2.com`（域名后缀）
+  - `2, bilicdn3.com`（域名后缀）
+  - `2, bilicdn4.com`（域名后缀）
+  - `2, bilicdn5.com`（域名后缀）
+  - `2, bilicomics.com`（域名后缀）
   - `2, bilibilicomics.com`（域名后缀）
-  - `2, intl.bilibili.com`（域名后缀）
-
-### bilibili-hmt-proxy.arrs
-
-- 集内名称：Bilibili HMT Proxy
-- 走法：代理 PROXY（routing=0，手动指派到港澳台节点；与 bilibili-cn-direct 域名重叠，二选一，见下方说明）
-- 用途：哔哩哔哩港澳台限定番剧
-- 规则数：2
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili-hmt-proxy.arrs`
-- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili-hmt-proxy.arrs`
-- 全部规则：
-  - `2, bilibili.com`（域名后缀）
-  - `2, acgvideo.com`（域名后缀）
+  - `2, biligo.com`（域名后缀）
+  - `2, biliintl.co`（域名后缀）
+  - `2, biliintl.com`（域名后缀）
+  - `2, biliplus.com`（域名后缀）
+  - `2, bili22.cn`（域名后缀）
+  - `2, bili2233.cn`（域名后缀）
+  - `2, bili23.cn`（域名后缀）
+  - `2, bili33.cn`（域名后缀）
+  - `2, bstarstatic.com`（域名后缀）
+  - `2, p-bstarstatic.akamaized.net`（域名后缀）
+  - `2, upos-bstar-mirrorakam.akamaized.net`（域名后缀）
+  - `2, upos-bstar1-mirrorakam.akamaized.net`（域名后缀）
+  - `2, upos-hz-mirrorakam.akamaized.net`（域名后缀）
+  - `2, animetamashi.cn`（域名后缀）
+  - `2, animetamashi.com`（域名后缀）
+  - `2, anitama.cn`（域名后缀）
+  - `2, anitama.net`（域名后缀）
+  - `2, baka.im`（域名后缀）
+  - `2, bigfun.cn`（域名后缀）
+  - `2, bigfunapp.cn`（域名后缀）
+  - `2, corari.com`（域名后缀）
+  - `2, dreamcast.hk`（域名后缀）
+  - `2, dyhgames.com`（域名后缀）
+  - `2, im9.com`（域名后缀）
+  - `2, maoercdn.com`（域名后缀）
+  - `2, mcbbs.net`（域名后缀）
+  - `2, mincdn.com`（域名后缀）
+  - `2, sharejoytech.com`（域名后缀）
+  - `2, smtcdns.net`（域名后缀）
+  - `2, yo9.com`（域名后缀）
+  - `0, 106.75.74.76/32`（IPv4 CIDR）
+  - `0, 111.206.25.147/32`（IPv4 CIDR）
+  - `0, 119.3.238.64/32`（IPv4 CIDR）
+  - `0, 120.92.108.182/32`（IPv4 CIDR）
+  - `0, 120.92.113.99/32`（IPv4 CIDR）
+  - `0, 120.92.153.217/32`（IPv4 CIDR）
+  - `0, 134.175.207.130/32`（IPv4 CIDR）
+  - `0, 203.107.1.0/24`（IPv4 CIDR）
 
 ### iqiyi-cn-direct.arrs
 

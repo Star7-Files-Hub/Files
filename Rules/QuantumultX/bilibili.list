@@ -1,0 +1,84 @@
+# Bilibili
+# Action for the whole set: SWITCHABLE - assign DIRECT or a region proxy/group (see this folder's README for how to assign it in QuantumultX).
+# Mirrors Seven's ClashMeta setup: one BiliBili rule-set feeding one select group
+# (HK node / TW node / DIRECT). Here the whole set takes one assignment:
+# - DIRECT            = mainland China catalog
+# - HK / TW proxy     = HK-MO-TW licensed anime
+# - SEA proxy (SG/VN) = Bstation (bilibili.tv)
+# Change the assignment in the app and the whole set changes region. No split
+# sets anymore. Domain list follows blackmatrix7's single BiliBili set, minus
+# its ephemeral exact-host PCDN entries (ourdvsss / ksyungslb hostnames) and
+# PROCESS-NAME entries, which Anywhere does not support.
+
+host-suffix, bilibili.com, direct
+host-suffix, bilibili.cn, direct
+host-suffix, bilibili.cc, direct
+host-suffix, bilibili.co, direct
+host-suffix, bilibili.net, direct
+host-suffix, bilibili.tv, direct
+host-suffix, biliapi.com, direct
+host-suffix, biliapi.net, direct
+host-suffix, bilivideo.com, direct
+host-suffix, bilivideo.cn, direct
+host-suffix, bilivideo.net, direct
+host-suffix, hdslb.com, direct
+host-suffix, hdslb.net, direct
+host-suffix, hdslb.org, direct
+host-suffix, b23.tv, direct
+host-suffix, acgvideo.com, direct
+host-suffix, acg.tv, direct
+host-suffix, biliimg.com, direct
+host-suffix, biligame.com, direct
+host-suffix, biligame.cn, direct
+host-suffix, biligame.co, direct
+host-suffix, biligame.net, direct
+host-suffix, bilibiligame.cn, direct
+host-suffix, bilibiligame.co, direct
+host-suffix, bilibiligame.net, direct
+host-suffix, bilibilipay.cn, direct
+host-suffix, bilibilipay.com, direct
+host-suffix, bilicdn1.com, direct
+host-suffix, bilicdn2.com, direct
+host-suffix, bilicdn3.com, direct
+host-suffix, bilicdn4.com, direct
+host-suffix, bilicdn5.com, direct
+host-suffix, bilicomics.com, direct
+host-suffix, bilibilicomics.com, direct
+host-suffix, biligo.com, direct
+host-suffix, biliintl.co, direct
+host-suffix, biliintl.com, direct
+host-suffix, biliplus.com, direct
+host-suffix, bili22.cn, direct
+host-suffix, bili2233.cn, direct
+host-suffix, bili23.cn, direct
+host-suffix, bili33.cn, direct
+host-suffix, bstarstatic.com, direct
+host-suffix, p-bstarstatic.akamaized.net, direct
+host-suffix, upos-bstar-mirrorakam.akamaized.net, direct
+host-suffix, upos-bstar1-mirrorakam.akamaized.net, direct
+host-suffix, upos-hz-mirrorakam.akamaized.net, direct
+host-suffix, animetamashi.cn, direct
+host-suffix, animetamashi.com, direct
+host-suffix, anitama.cn, direct
+host-suffix, anitama.net, direct
+host-suffix, baka.im, direct
+host-suffix, bigfun.cn, direct
+host-suffix, bigfunapp.cn, direct
+host-suffix, corari.com, direct
+host-suffix, dreamcast.hk, direct
+host-suffix, dyhgames.com, direct
+host-suffix, im9.com, direct
+host-suffix, maoercdn.com, direct
+host-suffix, mcbbs.net, direct
+host-suffix, mincdn.com, direct
+host-suffix, sharejoytech.com, direct
+host-suffix, smtcdns.net, direct
+host-suffix, yo9.com, direct
+ip-cidr, 106.75.74.76/32, direct
+ip-cidr, 111.206.25.147/32, direct
+ip-cidr, 119.3.238.64/32, direct
+ip-cidr, 120.92.108.182/32, direct
+ip-cidr, 120.92.113.99/32, direct
+ip-cidr, 120.92.153.217/32, direct
+ip-cidr, 134.175.207.130/32, direct
+ip-cidr, 203.107.1.0/24, direct

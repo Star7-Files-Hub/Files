@@ -1,0 +1,84 @@
+# Bilibili
+# Action for the whole set: SWITCHABLE - assign DIRECT or a region proxy/group (see this folder's README for how to assign it in Shadowrocket).
+# Mirrors Seven's ClashMeta setup: one BiliBili rule-set feeding one select group
+# (HK node / TW node / DIRECT). Here the whole set takes one assignment:
+# - DIRECT            = mainland China catalog
+# - HK / TW proxy     = HK-MO-TW licensed anime
+# - SEA proxy (SG/VN) = Bstation (bilibili.tv)
+# Change the assignment in the app and the whole set changes region. No split
+# sets anymore. Domain list follows blackmatrix7's single BiliBili set, minus
+# its ephemeral exact-host PCDN entries (ourdvsss / ksyungslb hostnames) and
+# PROCESS-NAME entries, which Anywhere does not support.
+
+DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,bilibili.cn
+DOMAIN-SUFFIX,bilibili.cc
+DOMAIN-SUFFIX,bilibili.co
+DOMAIN-SUFFIX,bilibili.net
+DOMAIN-SUFFIX,bilibili.tv
+DOMAIN-SUFFIX,biliapi.com
+DOMAIN-SUFFIX,biliapi.net
+DOMAIN-SUFFIX,bilivideo.com
+DOMAIN-SUFFIX,bilivideo.cn
+DOMAIN-SUFFIX,bilivideo.net
+DOMAIN-SUFFIX,hdslb.com
+DOMAIN-SUFFIX,hdslb.net
+DOMAIN-SUFFIX,hdslb.org
+DOMAIN-SUFFIX,b23.tv
+DOMAIN-SUFFIX,acgvideo.com
+DOMAIN-SUFFIX,acg.tv
+DOMAIN-SUFFIX,biliimg.com
+DOMAIN-SUFFIX,biligame.com
+DOMAIN-SUFFIX,biligame.cn
+DOMAIN-SUFFIX,biligame.co
+DOMAIN-SUFFIX,biligame.net
+DOMAIN-SUFFIX,bilibiligame.cn
+DOMAIN-SUFFIX,bilibiligame.co
+DOMAIN-SUFFIX,bilibiligame.net
+DOMAIN-SUFFIX,bilibilipay.cn
+DOMAIN-SUFFIX,bilibilipay.com
+DOMAIN-SUFFIX,bilicdn1.com
+DOMAIN-SUFFIX,bilicdn2.com
+DOMAIN-SUFFIX,bilicdn3.com
+DOMAIN-SUFFIX,bilicdn4.com
+DOMAIN-SUFFIX,bilicdn5.com
+DOMAIN-SUFFIX,bilicomics.com
+DOMAIN-SUFFIX,bilibilicomics.com
+DOMAIN-SUFFIX,biligo.com
+DOMAIN-SUFFIX,biliintl.co
+DOMAIN-SUFFIX,biliintl.com
+DOMAIN-SUFFIX,biliplus.com
+DOMAIN-SUFFIX,bili22.cn
+DOMAIN-SUFFIX,bili2233.cn
+DOMAIN-SUFFIX,bili23.cn
+DOMAIN-SUFFIX,bili33.cn
+DOMAIN-SUFFIX,bstarstatic.com
+DOMAIN-SUFFIX,p-bstarstatic.akamaized.net
+DOMAIN-SUFFIX,upos-bstar-mirrorakam.akamaized.net
+DOMAIN-SUFFIX,upos-bstar1-mirrorakam.akamaized.net
+DOMAIN-SUFFIX,upos-hz-mirrorakam.akamaized.net
+DOMAIN-SUFFIX,animetamashi.cn
+DOMAIN-SUFFIX,animetamashi.com
+DOMAIN-SUFFIX,anitama.cn
+DOMAIN-SUFFIX,anitama.net
+DOMAIN-SUFFIX,baka.im
+DOMAIN-SUFFIX,bigfun.cn
+DOMAIN-SUFFIX,bigfunapp.cn
+DOMAIN-SUFFIX,corari.com
+DOMAIN-SUFFIX,dreamcast.hk
+DOMAIN-SUFFIX,dyhgames.com
+DOMAIN-SUFFIX,im9.com
+DOMAIN-SUFFIX,maoercdn.com
+DOMAIN-SUFFIX,mcbbs.net
+DOMAIN-SUFFIX,mincdn.com
+DOMAIN-SUFFIX,sharejoytech.com
+DOMAIN-SUFFIX,smtcdns.net
+DOMAIN-SUFFIX,yo9.com
+IP-CIDR,106.75.74.76/32,no-resolve
+IP-CIDR,111.206.25.147/32,no-resolve
+IP-CIDR,119.3.238.64/32,no-resolve
+IP-CIDR,120.92.108.182/32,no-resolve
+IP-CIDR,120.92.113.99/32,no-resolve
+IP-CIDR,120.92.153.217/32,no-resolve
+IP-CIDR,134.175.207.130/32,no-resolve
+IP-CIDR,203.107.1.0/24,no-resolve

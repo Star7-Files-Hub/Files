@@ -25,15 +25,13 @@
 | `proxy-cn-overseas` | 代理 PROXY | 国内大厂境外业务合集（已剔除单独成集的 TikTok、爱奇艺国际版） | 64 |
 | `douyin-cn-direct` | 直连 DIRECT | 抖音国内版 | 6 |
 | `tiktok-proxy` | 代理 PROXY（指派到目标地区节点） | TikTok 全部地区，节点即地区 | 16 |
-| `bilibili-cn-direct` | 直连 DIRECT | 哔哩哔哩中国大陆主站 | 11 |
-| `bilibili-sea-proxy` | 代理 PROXY（指派到东南亚节点） | 哔哩哔哩国际版 / Bstation（东南亚） | 4 |
-| `bilibili-hmt-proxy` | 代理 PROXY（指派到港澳台节点，与大陆集二选一） | 哔哩哔哩港澳台限定番剧 | 2 |
+| `bilibili` | 可切换（指派 DIRECT 或地区节点） | 哔哩哔哩全域合并集，换指派即换地区：DIRECT=大陆，港/台节点=港澳台番，东南亚节点=Bstation | 72 |
 | `iqiyi-cn-direct` | 直连 DIRECT | 爱奇艺中国大陆 | 7 |
 | `iq-intl-proxy` | 代理 PROXY（指派到 iQ 服务地区节点） | 爱奇艺国际版 iQ.com | 1 |
 
 ## 分国家 / 地区单独成集的说明
 
-- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**，只能二选一：平时只启用大陆直连集；要看港澳台限定番时，启用港澳台集并保证它在规则顺序里排在大大陆集**前面**（各软件都是先命中者生效 / 靠前优先），此时哔哩哔哩整体走港澳台代理。
+- **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派/换策略组换地区——DIRECT 是大陆版，香港/台湾节点看港澳台限定番，东南亚节点用 Bstation（`bilibili.tv`）。与 ClashMeta 里一个 BiliBili 规则集 + 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致；其他软件里建议同样给它建一个可切换的策略组，订阅时指派到那个组。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
 

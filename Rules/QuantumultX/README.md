@@ -14,9 +14,7 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/d
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/proxy-cn-overseas.list, tag=proxy-cn-overseas, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/douyin-cn-direct.list, tag=douyin-cn-direct, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/tiktok-proxy.list, tag=tiktok-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili-cn-direct.list, tag=bilibili-cn-direct, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili-sea-proxy.list, tag=bilibili-sea-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili-hmt-proxy.list, tag=bilibili-hmt-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili.list, tag=bilibili, force-policy=哔哩哔哩, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/iqiyi-cn-direct.list, tag=iqiyi-cn-direct, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/iq-intl-proxy.list, tag=iq-intl-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
 ```
@@ -24,7 +22,7 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
 地区集（tiktok / bilibili-sea / bilibili-hmt / iq-intl）把 `force-policy=` 换成你对应地区的策略组名即可，`force-policy` 会覆盖文件内自带的 `proxy`。
 ## 分国家 / 地区单独成集的说明
 
-- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**，只能二选一：平时只启用大陆直连集；要看港澳台限定番时，启用港澳台集并保证它在规则顺序里排在大大陆集**前面**（各软件都是先命中者生效 / 靠前优先），此时哔哩哔哩整体走港澳台代理。
+- **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派/换策略组换地区——DIRECT 是大陆版，香港/台湾节点看港澳台限定番，东南亚节点用 Bstation（`bilibili.tv`）。与 ClashMeta 里一个 BiliBili 规则集 + 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致；其他软件里建议同样给它建一个可切换的策略组，订阅时指派到那个组。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
 
@@ -444,46 +442,85 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
   - `host-suffix, tiktokshop.com, proxy`
   - `host-suffix, tiktokglobalshop.com, proxy`
 
-### bilibili-cn-direct.list
+### bilibili.list
 
-- 走法：直连 DIRECT
-- 用途：哔哩哔哩中国大陆主站
-- 规则数：11
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili-cn-direct.list`
+- 走法：可切换（指派 DIRECT 或地区节点）
+- 用途：哔哩哔哩全域合并集，换指派即换地区：DIRECT=大陆，港/台节点=港澳台番，东南亚节点=Bstation
+- 规则数：72
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili.list`
 - 全部规则：
   - `host-suffix, bilibili.com, direct`
   - `host-suffix, bilibili.cn, direct`
+  - `host-suffix, bilibili.cc, direct`
+  - `host-suffix, bilibili.co, direct`
+  - `host-suffix, bilibili.net, direct`
+  - `host-suffix, bilibili.tv, direct`
   - `host-suffix, biliapi.com, direct`
   - `host-suffix, biliapi.net, direct`
   - `host-suffix, bilivideo.com, direct`
   - `host-suffix, bilivideo.cn, direct`
+  - `host-suffix, bilivideo.net, direct`
   - `host-suffix, hdslb.com, direct`
+  - `host-suffix, hdslb.net, direct`
+  - `host-suffix, hdslb.org, direct`
   - `host-suffix, b23.tv, direct`
   - `host-suffix, acgvideo.com, direct`
+  - `host-suffix, acg.tv, direct`
   - `host-suffix, biliimg.com, direct`
   - `host-suffix, biligame.com, direct`
-
-### bilibili-sea-proxy.list
-
-- 走法：代理 PROXY（指派到东南亚节点）
-- 用途：哔哩哔哩国际版 / Bstation（东南亚）
-- 规则数：4
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili-sea-proxy.list`
-- 全部规则：
-  - `host-suffix, bilibili.tv, proxy`
-  - `host-suffix, bstarstatic.com, proxy`
-  - `host-suffix, bilibilicomics.com, proxy`
-  - `host-suffix, intl.bilibili.com, proxy`
-
-### bilibili-hmt-proxy.list
-
-- 走法：代理 PROXY（指派到港澳台节点，与大陆集二选一）
-- 用途：哔哩哔哩港澳台限定番剧
-- 规则数：2
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili-hmt-proxy.list`
-- 全部规则：
-  - `host-suffix, bilibili.com, proxy`
-  - `host-suffix, acgvideo.com, proxy`
+  - `host-suffix, biligame.cn, direct`
+  - `host-suffix, biligame.co, direct`
+  - `host-suffix, biligame.net, direct`
+  - `host-suffix, bilibiligame.cn, direct`
+  - `host-suffix, bilibiligame.co, direct`
+  - `host-suffix, bilibiligame.net, direct`
+  - `host-suffix, bilibilipay.cn, direct`
+  - `host-suffix, bilibilipay.com, direct`
+  - `host-suffix, bilicdn1.com, direct`
+  - `host-suffix, bilicdn2.com, direct`
+  - `host-suffix, bilicdn3.com, direct`
+  - `host-suffix, bilicdn4.com, direct`
+  - `host-suffix, bilicdn5.com, direct`
+  - `host-suffix, bilicomics.com, direct`
+  - `host-suffix, bilibilicomics.com, direct`
+  - `host-suffix, biligo.com, direct`
+  - `host-suffix, biliintl.co, direct`
+  - `host-suffix, biliintl.com, direct`
+  - `host-suffix, biliplus.com, direct`
+  - `host-suffix, bili22.cn, direct`
+  - `host-suffix, bili2233.cn, direct`
+  - `host-suffix, bili23.cn, direct`
+  - `host-suffix, bili33.cn, direct`
+  - `host-suffix, bstarstatic.com, direct`
+  - `host-suffix, p-bstarstatic.akamaized.net, direct`
+  - `host-suffix, upos-bstar-mirrorakam.akamaized.net, direct`
+  - `host-suffix, upos-bstar1-mirrorakam.akamaized.net, direct`
+  - `host-suffix, upos-hz-mirrorakam.akamaized.net, direct`
+  - `host-suffix, animetamashi.cn, direct`
+  - `host-suffix, animetamashi.com, direct`
+  - `host-suffix, anitama.cn, direct`
+  - `host-suffix, anitama.net, direct`
+  - `host-suffix, baka.im, direct`
+  - `host-suffix, bigfun.cn, direct`
+  - `host-suffix, bigfunapp.cn, direct`
+  - `host-suffix, corari.com, direct`
+  - `host-suffix, dreamcast.hk, direct`
+  - `host-suffix, dyhgames.com, direct`
+  - `host-suffix, im9.com, direct`
+  - `host-suffix, maoercdn.com, direct`
+  - `host-suffix, mcbbs.net, direct`
+  - `host-suffix, mincdn.com, direct`
+  - `host-suffix, sharejoytech.com, direct`
+  - `host-suffix, smtcdns.net, direct`
+  - `host-suffix, yo9.com, direct`
+  - `ip-cidr, 106.75.74.76/32, direct`
+  - `ip-cidr, 111.206.25.147/32, direct`
+  - `ip-cidr, 119.3.238.64/32, direct`
+  - `ip-cidr, 120.92.108.182/32, direct`
+  - `ip-cidr, 120.92.113.99/32, direct`
+  - `ip-cidr, 120.92.153.217/32, direct`
+  - `ip-cidr, 134.175.207.130/32, direct`
+  - `ip-cidr, 203.107.1.0/24, direct`
 
 ### iqiyi-cn-direct.list
 

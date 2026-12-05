@@ -14,9 +14,7 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surg
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/proxy-cn-overseas.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/douyin-cn-direct.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/tiktok-proxy.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili-cn-direct.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili-sea-proxy.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili-hmt-proxy.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili.list,哔哩哔哩
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/iqiyi-cn-direct.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/iq-intl-proxy.list,PROXY
 ```
@@ -24,7 +22,7 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surg
 地区集（tiktok / bilibili-sea / bilibili-hmt / iq-intl）把 `PROXY` 换成对应地区的策略组名。规则顺序按你在 `[Rule]` 里写的顺序，港澳台集要排在大陆集前面才生效。
 ## 分国家 / 地区单独成集的说明
 
-- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**，只能二选一：平时只启用大陆直连集；要看港澳台限定番时，启用港澳台集并保证它在规则顺序里排在大大陆集**前面**（各软件都是先命中者生效 / 靠前优先），此时哔哩哔哩整体走港澳台代理。
+- **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派/换策略组换地区——DIRECT 是大陆版，香港/台湾节点看港澳台限定番，东南亚节点用 Bstation（`bilibili.tv`）。与 ClashMeta 里一个 BiliBili 规则集 + 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致；其他软件里建议同样给它建一个可切换的策略组，订阅时指派到那个组。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
 
@@ -444,46 +442,85 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surg
   - `DOMAIN-SUFFIX,tiktokshop.com`
   - `DOMAIN-SUFFIX,tiktokglobalshop.com`
 
-### bilibili-cn-direct.list
+### bilibili.list
 
-- 走法：直连 DIRECT
-- 用途：哔哩哔哩中国大陆主站
-- 规则数：11
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili-cn-direct.list`
+- 走法：可切换（指派 DIRECT 或地区节点）
+- 用途：哔哩哔哩全域合并集，换指派即换地区：DIRECT=大陆，港/台节点=港澳台番，东南亚节点=Bstation
+- 规则数：72
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili.list`
 - 全部规则：
   - `DOMAIN-SUFFIX,bilibili.com`
   - `DOMAIN-SUFFIX,bilibili.cn`
+  - `DOMAIN-SUFFIX,bilibili.cc`
+  - `DOMAIN-SUFFIX,bilibili.co`
+  - `DOMAIN-SUFFIX,bilibili.net`
+  - `DOMAIN-SUFFIX,bilibili.tv`
   - `DOMAIN-SUFFIX,biliapi.com`
   - `DOMAIN-SUFFIX,biliapi.net`
   - `DOMAIN-SUFFIX,bilivideo.com`
   - `DOMAIN-SUFFIX,bilivideo.cn`
+  - `DOMAIN-SUFFIX,bilivideo.net`
   - `DOMAIN-SUFFIX,hdslb.com`
+  - `DOMAIN-SUFFIX,hdslb.net`
+  - `DOMAIN-SUFFIX,hdslb.org`
   - `DOMAIN-SUFFIX,b23.tv`
   - `DOMAIN-SUFFIX,acgvideo.com`
+  - `DOMAIN-SUFFIX,acg.tv`
   - `DOMAIN-SUFFIX,biliimg.com`
   - `DOMAIN-SUFFIX,biligame.com`
-
-### bilibili-sea-proxy.list
-
-- 走法：代理 PROXY（指派到东南亚节点）
-- 用途：哔哩哔哩国际版 / Bstation（东南亚）
-- 规则数：4
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili-sea-proxy.list`
-- 全部规则：
-  - `DOMAIN-SUFFIX,bilibili.tv`
-  - `DOMAIN-SUFFIX,bstarstatic.com`
+  - `DOMAIN-SUFFIX,biligame.cn`
+  - `DOMAIN-SUFFIX,biligame.co`
+  - `DOMAIN-SUFFIX,biligame.net`
+  - `DOMAIN-SUFFIX,bilibiligame.cn`
+  - `DOMAIN-SUFFIX,bilibiligame.co`
+  - `DOMAIN-SUFFIX,bilibiligame.net`
+  - `DOMAIN-SUFFIX,bilibilipay.cn`
+  - `DOMAIN-SUFFIX,bilibilipay.com`
+  - `DOMAIN-SUFFIX,bilicdn1.com`
+  - `DOMAIN-SUFFIX,bilicdn2.com`
+  - `DOMAIN-SUFFIX,bilicdn3.com`
+  - `DOMAIN-SUFFIX,bilicdn4.com`
+  - `DOMAIN-SUFFIX,bilicdn5.com`
+  - `DOMAIN-SUFFIX,bilicomics.com`
   - `DOMAIN-SUFFIX,bilibilicomics.com`
-  - `DOMAIN-SUFFIX,intl.bilibili.com`
-
-### bilibili-hmt-proxy.list
-
-- 走法：代理 PROXY（指派到港澳台节点，与大陆集二选一）
-- 用途：哔哩哔哩港澳台限定番剧
-- 规则数：2
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/bilibili-hmt-proxy.list`
-- 全部规则：
-  - `DOMAIN-SUFFIX,bilibili.com`
-  - `DOMAIN-SUFFIX,acgvideo.com`
+  - `DOMAIN-SUFFIX,biligo.com`
+  - `DOMAIN-SUFFIX,biliintl.co`
+  - `DOMAIN-SUFFIX,biliintl.com`
+  - `DOMAIN-SUFFIX,biliplus.com`
+  - `DOMAIN-SUFFIX,bili22.cn`
+  - `DOMAIN-SUFFIX,bili2233.cn`
+  - `DOMAIN-SUFFIX,bili23.cn`
+  - `DOMAIN-SUFFIX,bili33.cn`
+  - `DOMAIN-SUFFIX,bstarstatic.com`
+  - `DOMAIN-SUFFIX,p-bstarstatic.akamaized.net`
+  - `DOMAIN-SUFFIX,upos-bstar-mirrorakam.akamaized.net`
+  - `DOMAIN-SUFFIX,upos-bstar1-mirrorakam.akamaized.net`
+  - `DOMAIN-SUFFIX,upos-hz-mirrorakam.akamaized.net`
+  - `DOMAIN-SUFFIX,animetamashi.cn`
+  - `DOMAIN-SUFFIX,animetamashi.com`
+  - `DOMAIN-SUFFIX,anitama.cn`
+  - `DOMAIN-SUFFIX,anitama.net`
+  - `DOMAIN-SUFFIX,baka.im`
+  - `DOMAIN-SUFFIX,bigfun.cn`
+  - `DOMAIN-SUFFIX,bigfunapp.cn`
+  - `DOMAIN-SUFFIX,corari.com`
+  - `DOMAIN-SUFFIX,dreamcast.hk`
+  - `DOMAIN-SUFFIX,dyhgames.com`
+  - `DOMAIN-SUFFIX,im9.com`
+  - `DOMAIN-SUFFIX,maoercdn.com`
+  - `DOMAIN-SUFFIX,mcbbs.net`
+  - `DOMAIN-SUFFIX,mincdn.com`
+  - `DOMAIN-SUFFIX,sharejoytech.com`
+  - `DOMAIN-SUFFIX,smtcdns.net`
+  - `DOMAIN-SUFFIX,yo9.com`
+  - `IP-CIDR,106.75.74.76/32,no-resolve`
+  - `IP-CIDR,111.206.25.147/32,no-resolve`
+  - `IP-CIDR,119.3.238.64/32,no-resolve`
+  - `IP-CIDR,120.92.108.182/32,no-resolve`
+  - `IP-CIDR,120.92.113.99/32,no-resolve`
+  - `IP-CIDR,120.92.153.217/32,no-resolve`
+  - `IP-CIDR,134.175.207.130/32,no-resolve`
+  - `IP-CIDR,203.107.1.0/24,no-resolve`
 
 ### iqiyi-cn-direct.list
 

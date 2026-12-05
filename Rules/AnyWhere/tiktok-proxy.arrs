@@ -1,0 +1,23 @@
+# TikTok (all regions, overseas counterpart of Douyin) -> PROXY
+# Assign this set in the app to the proxy for the TikTok region you want
+# (e.g. US / JP / SG). TikTok decides its region from the exit IP, so the
+# assigned node IS the region choice - that is why this is a separate set
+# and not part of the generic overseas proxy set.
+name = TikTok Proxy
+routing = 0
+2, tiktok.com
+2, tiktokv.com
+2, tiktokv.us
+2, tiktokv.eu
+2, tiktokw.eu
+2, tiktokcdn.com
+2, tiktokcdn-us.com
+2, tiktokapis.com
+2, musical.ly
+2, byteoversea.com
+2, ibytedtos.com
+2, bytedance.com
+2, tiktokbusiness.com
+2, tiktokforbusiness.com
+2, tiktokshop.com
+2, tiktokglobalshop.com

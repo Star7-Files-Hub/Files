@@ -1,0 +1,242 @@
+# Anywhere rule set - CN major providers, DOMESTIC business only -> DIRECT
+# routing = 1 (Direct) applies on FIRST import only.
+# Overseas business of the same groups is in 11-proxy-cn-overseas.arrs - do NOT add it here.
+# One set = one action. Both sets must end up in the User tier (explicit action),
+# otherwise the overseas exceptions will not win. See README-cn-majors.md.
+name = Seven CN Majors Direct
+routing = 1
+# ---- Tencent (domestic) ----
+2, qq.com
+2, qq.com.cn
+2, tencent.com
+2, tencent.cn
+2, tencent.com.cn
+2, tencent-cloud.com
+2, gtimg.com
+2, gtimg.cn
+2, gtimg.com.cn
+2, qpic.cn
+2, qlogo.cn
+2, idqqimg.com
+2, myqcloud.com
+2, qcloud.com
+2, qcloudimg.com
+2, qcloudcdn.com
+2, cloudbase.cn
+2, cloudbase.net
+2, tcloudbase.com
+2, tcloudbase.net
+2, dnspod.cn
+2, dnspod.com
+2, dns.pub
+2, foxmail.com
+2, qqmail.com
+2, wechat.com
+2, weixin.com
+2, servicewechat.com
+2, tenpay.com
+2, wechatpay.com
+2, wechatpay.cn
+2, weiyun.com
+2, myapp.com
+2, yingyongbao.com
+2, sogou.com
+2, huya.com
+2, douyu.com
+2, douyu.tv
+2, qidian.com
+2, qidian.cn
+2, yuewen.com
+2, kugou.com
+2, kuwo.cn
+# ---- Alibaba / Ant (domestic) ----
+2, taobao.com
+2, tmall.com
+2, tmall.cn
+2, 1688.com
+2, aliyun.com
+2, aliyuncs.com
+2, alikunlun.com
+2, alicdn.com
+2, taobaocdn.com
+2, mmstat.com
+2, tanx.com
+2, alimama.com
+2, alipay.com
+2, alipay.cn
+2, antfin.com
+2, zhifubao.com
+2, amap.com
+2, autonavi.com
+2, ele.me
+2, eleme.cn
+2, youku.com
+2, youku.cn
+2, tudou.com
+2, dingtalk.com
+2, cainiao.com
+2, xiami.com
+2, xiami.net
+2, uc.cn
+2, quark.cn
+2, qianwen.com
+2, aliyundrive.com
+2, alipan.com
+2, goofish.com
+2, idlefish.com
+2, damai.cn
+2, taopiaopiao.com
+2, fliggy.com
+2, umeng.com
+2, umengcloud.com
+# ---- ByteDance (domestic only - Douyin and TikTok are separate sets; Lark/CapCut intl are in the overseas proxy set) ----
+2, toutiao.com
+2, toutiaocdn.com
+2, jinritoutiao.com
+2, snssdk.com
+2, pstatp.com
+2, byteimg.com
+2, bytecdn.cn
+2, feishu.cn
+2, volcengine.com
+2, volcengine.cn
+2, volces.com
+2, jianying.com
+2, jianying.cn
+2, coze.cn
+2, doubao.com
+2, ixigua.com
+2, xigua.com
+2, fanqienovel.com
+2, dongchedi.com
+2, huoshan.com
+# ---- Baidu (domestic, iQiyi is a separate set) ----
+2, baidu.com
+2, baidu.cn
+2, bdstatic.com
+2, bdimg.com
+2, bcebos.com
+2, baidubce.com
+2, baidupcs.com
+2, baiducontent.com
+2, duxiaoman.com
+2, baifubao.com
+2, haokan.com
+# ---- NetEase (domestic) ----
+2, 163.com
+2, 126.com
+2, 126.net
+2, 127.net
+2, netease.com
+2, netease.cn
+2, 163yun.com
+2, youdao.com
+2, youdao.cn
+2, ydstatic.com
+2, lofter.com
+2, kaola.com
+2, yanxuan.com
+# ---- JD (domestic) ----
+2, jd.com
+2, jd.cn
+2, jingdong.com
+2, jdcloud.com
+2, 360buy.com
+2, 360buyimg.com
+2, jdcdn.com
+2, jdpay.com
+2, jdh.com
+2, daojia.com
+# ---- Meituan (domestic) ----
+2, meituan.com
+2, meituan.net
+2, dianping.com
+2, maoyan.com
+2, sankuai.com
+2, dpfile.com
+# ---- Pinduoduo (domestic - Temu is in the proxy set) ----
+2, pinduoduo.com
+2, pinduoduo.cn
+2, yangkeduo.com
+2, pddpic.com
+2, xunmeng.com
+# ---- Xiaomi (domestic - mi.com / xiaomi.com are mixed CN+global, see README) ----
+2, xiaomi.com
+2, xiaomi.cn
+2, mi.com
+2, mi.cn
+2, miui.com
+2, xiaomi.net
+2, xiaomiyoupin.com
+2, duokan.com
+# ---- Kuaishou (domestic - Kwai/SnackVideo are in the proxy set) ----
+2, kuaishou.com
+2, kuaishou.cn
+2, gifshow.com
+2, kwai.cn
+2, yximgs.com
+2, ksapisrv.com
+2, acfun.cn
+# ---- Xiaohongshu / Zhihu / Douban ----
+2, xiaohongshu.com
+2, xiaohongshu.cn
+2, xhscdn.com
+2, xhslink.com
+2, zhihu.com
+2, zhimg.com
+2, douban.com
+2, doubanio.com
+# ---- Sina / Weibo ----
+2, weibo.com
+2, weibo.cn
+2, weibocdn.com
+2, sina.com.cn
+2, sina.cn
+2, sinaimg.cn
+2, sinapic.cn
+# ---- Didi (domestic - DiDi Global is in the proxy set) ----
+2, didichuxing.com
+2, xiaojukeji.com
+2, diditaxi.com.cn
+# ---- Ctrip group (domestic - Trip.com/Skyscanner are in the proxy set) ----
+2, ctrip.com
+2, ctrip.cn
+2, qunar.com
+2, qunar.cn
+2, c-ctrip.com
+# ---- 360 / Sohu / Xunlei / Kingsoft ----
+2, 360.cn
+2, 360.com
+2, qihoo.com
+2, qhimg.com
+2, qhres.com
+2, so.com
+2, sohu.com
+2, 17173.com
+2, xunlei.com
+2, sandai.net
+2, wps.cn
+2, kdocs.cn
+2, kingsoft.com
+# ---- miHoYo (domestic - HoYoverse is in the proxy set) ----
+2, mihoyo.com
+2, yuanshen.com
+2, bh3.com
+# ---- Huawei / OPPO / vivo (mixed CN+global domains, see README) ----
+2, huawei.com
+2, huaweicloud.com
+2, myhuaweicloud.com
+2, vmall.com
+2, honor.com
+2, honor.cn
+2, oppo.com
+2, oppo.cn
+2, vivo.com
+2, vivo.com.cn
+# ---- Logistics (domestic) ----
+2, sf-express.com
+2, sf-express.cn
+2, zto.cn
+2, sto.cn
+2, deppon.com
+2, jtexpress.cn

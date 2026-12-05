@@ -1,0 +1,6 @@
+# iQiyi international (iQ.com) -> PROXY
+# Assign this set in the app to a proxy in a region iQ.com serves
+# (Southeast Asia / etc.). iq.com is the international service, iqiyi.com is mainland.
+name = iQ Intl Proxy
+routing = 0
+2, iq.com

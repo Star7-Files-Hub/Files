@@ -1,0 +1,11 @@
+# iQiyi mainland -> DIRECT
+# Separate set because iQiyi is region-split: mainland iqiyi.com vs international iq.com.
+name = iQiyi CN Direct
+routing = 1
+2, iqiyi.com
+2, iqiyi.cn
+2, qiyi.com
+2, qiyi.cn
+2, iqiyipic.com
+2, ppstream.com
+2, pps.tv

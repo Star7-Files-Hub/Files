@@ -1,0 +1,87 @@
+# Anywhere rule set - CN major providers, OVERSEAS business -> PROXY
+# IMPORTANT: .arrs cannot express PROXY. routing = 0 keeps it on Default at import.
+# After import you MUST, in app > Routing, assign this set explicitly to PROXY
+# (or a specific proxy/chain). If it stays on Default it falls to the Neutral tier
+# and will LOSE against the Direct set in the User tier, even for deeper suffixes.
+name = Seven CN Overseas Proxy
+routing = 0
+# ---- ByteDance overseas (TikTok is a separate set): Lark / CapCut intl / Lemon8 / PICO / Moonton ----
+2, larksuite.com
+2, capcut.com
+2, dreamina.com
+2, coze.com
+2, lemon8.com
+2, picoxr.com
+2, pico-interactive.com
+2, moonton.com
+2, mobilelegends.com
+# ---- Alibaba / Ant overseas: AliExpress / Alibaba.com intl / Lazada / Daraz / Trendyol ----
+2, aliexpress.com
+2, aliexpress.ru
+2, alibaba.com
+2, alibabacloud.com
+2, lazada.com
+2, lazada.sg
+2, lazada.vn
+2, lazada.co.th
+2, lazada.com.my
+2, lazada.co.id
+2, lazada.com.ph
+2, daraz.com
+2, daraz.pk
+2, daraz.com.bd
+2, daraz.lk
+2, daraz.com.np
+2, trendyol.com
+2, alipayplus.com
+2, worldfirst.com
+2, antom.com
+2, ucweb.com
+# ---- Tencent overseas: Tencent Cloud intl / Level Infinite / Riot / Supercell / WeTV / JOOX ----
+2, tencentcloud.com
+2, levelinfinite.com
+2, riotgames.com
+2, leagueoflegends.com
+2, valorant.com
+2, playvalorant.com
+2, supercell.com
+2, miniclip.com
+2, wetv.vip
+2, iflix.com
+2, joox.com
+2, pubgmobile.com
+# Deeper-suffix override: english.ctrip.com sits under direct ctrip.com;
+# this deeper suffix wins ONLY if both sets are in the same (User) tier.
+2, english.ctrip.com
+# ---- PDD overseas: Temu ----
+2, temu.com
+# ---- JD overseas: Joybuy ----
+2, joybuy.com
+2, joybuy.de
+2, joybuy.es
+2, joybuy.co.uk
+2, jd.ru
+# ---- Meituan overseas: Keeta ----
+2, keeta.com
+# ---- Kuaishou overseas: Kwai / SnackVideo ----
+2, kwai.com
+2, snackvideo.com
+# ---- Didi overseas ----
+2, didiglobal.com
+2, 99app.com
+# ---- Trip.com group overseas ----
+2, trip.com
+2, skyscanner.com
+2, skyscanner.net
+# ---- Baidu overseas (iQiyi intl is a separate set) ----
+2, hao123.com
+# ---- NetEase overseas publishing ----
+2, neteasegames.com
+# ---- HoYoverse (miHoYo overseas) ----
+2, hoyoverse.com
+2, hoyolab.com
+# ---- Xiaomi overseas sub-brand POCO ----
+2, po.co
+# ---- SHEIN: cross-border only, no domestic service ----
+2, shein.com
+2, sheingroup.com

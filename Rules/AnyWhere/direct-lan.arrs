@@ -1,0 +1,20 @@
+# Anywhere rule set - private / LAN must go direct
+# routing = 1 means DIRECT on first import only; check the assignment in app under Routing after import
+name = Seven Direct LAN
+routing = 1
+# Domain suffix (type 2)
+2, localhost
+2, local
+2, home.arpa
+2, lan
+# IPv4 CIDR (type 0)
+0, 10.0.0.0/8
+0, 172.16.0.0/12
+0, 192.168.0.0/16
+0, 100.64.0.0/10
+0, 169.254.0.0/16
+0, 127.0.0.0/8
+# IPv6 CIDR (type 1)
+1, ::1/128
+1, fc00::/7
+1, fe80::/10

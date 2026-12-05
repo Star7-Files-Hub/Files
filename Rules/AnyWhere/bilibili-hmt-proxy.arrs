@@ -1,0 +1,11 @@
+# Bilibili HK / MO / TW licensed anime -> PROXY
+# WARNING: this set intentionally overlaps bilibili-cn-direct.arrs (same core domains).
+# Anywhere cannot split by video / region inside one domain. Use ONE of the two:
+# - Normal use: leave this set disabled, or below the CN set in the Routing list. Bilibili stays DIRECT.
+# - Watching HK/MO/TW-only titles: assign this set to an HK/MO/TW proxy AND move it ABOVE
+#   the CN set in the Routing list (identical patterns: the higher set wins). Then ALL
+#   Bilibili traffic in this set goes via that proxy, which is slower for normal videos.
+name = Bilibili HMT Proxy
+routing = 0
+2, bilibili.com
+2, acgvideo.com

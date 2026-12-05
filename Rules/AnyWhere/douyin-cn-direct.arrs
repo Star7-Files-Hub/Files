@@ -1,0 +1,12 @@
+# Douyin (mainland counterpart of TikTok) -> DIRECT
+# Kept separate from TikTok: same parent (ByteDance), opposite routing.
+# Shared ByteDance domestic infrastructure (snssdk.com, pstatp.com, byteimg.com)
+# stays in direct-cn-majors.arrs.
+name = Douyin CN Direct
+routing = 1
+2, douyin.com
+2, douyincdn.com
+2, douyinpic.com
+2, douyinstatic.com
+2, amemv.com
+2, iesdouyin.com

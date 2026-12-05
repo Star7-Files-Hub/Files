@@ -1,9 +1,0 @@
-# Bilibili HMT Proxy
-# Action for the whole set: PROXY (see this folder's README for how to assign it in Loon).
-# WARNING: this set intentionally overlaps bilibili-cn-direct.arrs (same core domains).
-# Anywhere cannot split by video / region inside one domain. Use ONE of the two:
-# - Watching HK/MO/TW-only titles: assign this set to an HK/MO/TW proxy AND move it ABOVE
-#   Bilibili traffic in this set goes via that proxy, which is slower for normal videos.
-
-DOMAIN-SUFFIX,bilibili.com
-DOMAIN-SUFFIX,acgvideo.com

@@ -1,9 +1,0 @@
-# Bilibili SEA Bstation Proxy
-# Action for the whole set: PROXY (see this folder's README for how to assign it in QuantumultX).
-# Assign this set in the app to a Southeast Asia proxy (e.g. SG / VN / ID / TH),
-# bilibili.tv is the SEA service (called Bstation in Indonesia etc.), not the mainland site.
-
-host-suffix, bilibili.tv, proxy
-host-suffix, bstarstatic.com, proxy
-host-suffix, bilibilicomics.com, proxy
-host-suffix, intl.bilibili.com, proxy

@@ -1,9 +1,0 @@
-# Bilibili SEA Bstation Proxy
-# Action for the whole set: PROXY (see this folder's README for how to assign it in Shadowrocket).
-# Assign this set in the app to a Southeast Asia proxy (e.g. SG / VN / ID / TH),
-# bilibili.tv is the SEA service (called Bstation in Indonesia etc.), not the mainland site.
-
-DOMAIN-SUFFIX,bilibili.tv
-DOMAIN-SUFFIX,bstarstatic.com
-DOMAIN-SUFFIX,bilibilicomics.com
-DOMAIN-SUFFIX,intl.bilibili.com

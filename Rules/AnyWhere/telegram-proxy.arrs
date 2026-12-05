@@ -1,0 +1,31 @@
+# Telegram -> PROXY (separate set, assign to your Telegram proxy / group)
+# Telegram is region-independent but must go through a proxy from mainland China.
+# The last 3 rules are Seven's own additions from his existing Anywhere
+# "Telegram" set (2026-12-06 screenshot): ghostpixel.win, glegram.site,
+# 194.221.250.0/24.
+name = Telegram Proxy
+routing = 0
+2, telegram.org
+2, telegram.me
+2, t.me
+2, telesco.pe
+2, telegra.ph
+2, telegram.dog
+2, graph.org
+0, 91.105.192.0/23
+0, 91.108.4.0/22
+0, 91.108.8.0/22
+0, 91.108.12.0/22
+0, 91.108.16.0/22
+0, 91.108.20.0/22
+0, 91.108.56.0/22
+0, 95.161.64.0/20
+0, 149.154.160.0/20
+0, 185.76.151.0/24
+1, 2001:b28:f23c::/47
+1, 2001:b28:f23d::/48
+1, 2001:b28:f23f::/48
+1, 2001:67c:4e8::/48
+2, ghostpixel.win
+2, glegram.site
+0, 194.221.250.0/24

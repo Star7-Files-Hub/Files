@@ -8,6 +8,8 @@ Surge 的规则集文件本身**不带策略**，策略在配置 `[Rule]` 段用
 
 ```
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/direct-lan.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/direct-personal.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/telegram-proxy.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/direct-cn-majors.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/proxy-cn-overseas.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/douyin-cn-direct.list,DIRECT
@@ -22,7 +24,7 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surg
 地区集（tiktok / bilibili-sea / bilibili-hmt / iq-intl）把 `PROXY` 换成对应地区的策略组名。规则顺序按你在 `[Rule]` 里写的顺序，港澳台集要排在大陆集前面才生效。
 ## 分国家 / 地区单独成集的说明
 
-- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**，只能二选一：平时只启用大陆直连集；要看港澳台限定番时，启用港澳台集并保证它在规则顺序里排在大陆集**前面**（各软件都是先命中者生效 / 靠前优先），此时哔哩哔哩整体走港澳台代理。
+- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**，只能二选一：平时只启用大陆直连集；要看港澳台限定番时，启用港澳台集并保证它在规则顺序里排在大大陆集**前面**（各软件都是先命中者生效 / 靠前优先），此时哔哩哔哩整体走港澳台代理。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
 
@@ -50,6 +52,62 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surg
   - `IP-CIDR6,::1/128,no-resolve`
   - `IP-CIDR6,fc00::/7,no-resolve`
   - `IP-CIDR6,fe80::/10,no-resolve`
+
+### direct-personal.list
+
+- 走法：直连 DIRECT
+- 用途：Seven 个人直连域名（自有服务 / Emby 线路等，从现有直连集迁移）
+- 规则数：16
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/direct-personal.list`
+- 全部规则：
+  - `DOMAIN-SUFFIX,7star.eu.cc`
+  - `DOMAIN-SUFFIX,taoiptv.com`
+  - `DOMAIN-SUFFIX,challenges.cloudflare.com`
+  - `DOMAIN-SUFFIX,dx1.vemby01.de`
+  - `DOMAIN-SUFFIX,emby.bbong9.cn`
+  - `DOMAIN-SUFFIX,www.yuntv.de`
+  - `DOMAIN-SUFFIX,tg.843003.xyz`
+  - `DOMAIN-SUFFIX,apple.com`
+  - `DOMAIN-SUFFIX,emos.xzy.qzz.io`
+  - `DOMAIN-SUFFIX,emby.930407.xyz`
+  - `DOMAIN-SUFFIX,emby.taotu.ink`
+  - `DOMAIN-SUFFIX,saodu6.top`
+  - `DOMAIN-SUFFIX,ct.emby-rp.ccwu.cc`
+  - `DOMAIN-SUFFIX,frp-sea.com`
+  - `DOMAIN-SUFFIX,dsh.930407.xyz`
+  - `DOMAIN-SUFFIX,fd.808.1.cd`
+
+### telegram-proxy.list
+
+- 走法：代理 PROXY（指派到 Telegram 策略组/节点）
+- 用途：Telegram 单独成集，含自加规则 ghostpixel.win、glegram.site、194.221.250.0/24
+- 规则数：24
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Surge/telegram-proxy.list`
+- 全部规则：
+  - `DOMAIN-SUFFIX,telegram.org`
+  - `DOMAIN-SUFFIX,telegram.me`
+  - `DOMAIN-SUFFIX,t.me`
+  - `DOMAIN-SUFFIX,telesco.pe`
+  - `DOMAIN-SUFFIX,telegra.ph`
+  - `DOMAIN-SUFFIX,telegram.dog`
+  - `DOMAIN-SUFFIX,graph.org`
+  - `IP-CIDR,91.105.192.0/23,no-resolve`
+  - `IP-CIDR,91.108.4.0/22,no-resolve`
+  - `IP-CIDR,91.108.8.0/22,no-resolve`
+  - `IP-CIDR,91.108.12.0/22,no-resolve`
+  - `IP-CIDR,91.108.16.0/22,no-resolve`
+  - `IP-CIDR,91.108.20.0/22,no-resolve`
+  - `IP-CIDR,91.108.56.0/22,no-resolve`
+  - `IP-CIDR,95.161.64.0/20,no-resolve`
+  - `IP-CIDR,149.154.160.0/20,no-resolve`
+  - `IP-CIDR,185.76.151.0/24,no-resolve`
+  - `IP-CIDR6,2001:b28:f23c::/47,no-resolve`
+  - `IP-CIDR6,2001:b28:f23d::/48,no-resolve`
+  - `IP-CIDR6,2001:b28:f23f::/48,no-resolve`
+  - `IP-CIDR6,2001:67c:4e8::/48,no-resolve`
+  - `DOMAIN-SUFFIX,ghostpixel.win`
+  - `DOMAIN-SUFFIX,glegram.site`
+  - `IP-CIDR,194.221.250.0/24,no-resolve`
 
 ### direct-cn-majors.list
 

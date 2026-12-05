@@ -20,6 +20,66 @@
 
 以下逐份列出：文件名、集内名称、走法（指派动作）、用途、订阅地址、全部规则。规则类型：`2` = 域名后缀（匹配该域名及全部子域名），`0` = IPv4 CIDR，`1` = IPv6 CIDR，`3` = 域名关键词。本目录暂无关键词规则。
 
+### direct-personal.arrs
+
+- 集内名称：Seven Personal Direct
+- 走法：直连 DIRECT（routing=1）
+- 用途：Seven 个人直连域名，从他现有 AnyWhere 直连集迁移：自有服务 / Emby 线路等
+- 规则数：16
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-personal.arrs`
+- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-personal.arrs`
+- 全部规则：
+  - `2, 7star.eu.cc`（域名后缀）
+  - `2, taoiptv.com`（域名后缀）
+  - `2, challenges.cloudflare.com`（域名后缀）
+  - `2, dx1.vemby01.de`（域名后缀）
+  - `2, emby.bbong9.cn`（域名后缀）
+  - `2, www.yuntv.de`（域名后缀）
+  - `2, tg.843003.xyz`（域名后缀）
+  - `2, apple.com`（域名后缀）
+  - `2, emos.xzy.qzz.io`（域名后缀）
+  - `2, emby.930407.xyz`（域名后缀）
+  - `2, emby.taotu.ink`（域名后缀）
+  - `2, saodu6.top`（域名后缀）
+  - `2, ct.emby-rp.ccwu.cc`（域名后缀）
+  - `2, frp-sea.com`（域名后缀）
+  - `2, dsh.930407.xyz`（域名后缀）
+  - `2, fd.808.1.cd`（域名后缀）
+
+### telegram-proxy.arrs
+
+- 集内名称：Telegram Proxy
+- 走法：代理 PROXY（routing=0，订阅后必须在 App > Routing 手动指派为 PROXY 或指定节点/策略组）
+- 用途：Telegram 单独成集，含 Seven 自加的 ghostpixel.win、glegram.site、194.221.250.0/24
+- 规则数：24
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/telegram-proxy.arrs`
+- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/telegram-proxy.arrs`
+- 全部规则：
+  - `2, telegram.org`（域名后缀）
+  - `2, telegram.me`（域名后缀）
+  - `2, t.me`（域名后缀）
+  - `2, telesco.pe`（域名后缀）
+  - `2, telegra.ph`（域名后缀）
+  - `2, telegram.dog`（域名后缀）
+  - `2, graph.org`（域名后缀）
+  - `0, 91.105.192.0/23`（IPv4 CIDR）
+  - `0, 91.108.4.0/22`（IPv4 CIDR）
+  - `0, 91.108.8.0/22`（IPv4 CIDR）
+  - `0, 91.108.12.0/22`（IPv4 CIDR）
+  - `0, 91.108.16.0/22`（IPv4 CIDR）
+  - `0, 91.108.20.0/22`（IPv4 CIDR）
+  - `0, 91.108.56.0/22`（IPv4 CIDR）
+  - `0, 95.161.64.0/20`（IPv4 CIDR）
+  - `0, 149.154.160.0/20`（IPv4 CIDR）
+  - `0, 185.76.151.0/24`（IPv4 CIDR）
+  - `1, 2001:b28:f23c::/47`（IPv6 CIDR）
+  - `1, 2001:b28:f23d::/48`（IPv6 CIDR）
+  - `1, 2001:b28:f23f::/48`（IPv6 CIDR）
+  - `1, 2001:67c:4e8::/48`（IPv6 CIDR）
+  - `2, ghostpixel.win`（域名后缀）
+  - `2, glegram.site`（域名后缀）
+  - `0, 194.221.250.0/24`（IPv4 CIDR）
+
 ### direct-lan.arrs
 
 - 集内名称：Seven Direct LAN

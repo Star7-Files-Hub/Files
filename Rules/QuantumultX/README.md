@@ -8,6 +8,8 @@ Quantumult X 的规则**自带策略**：直连集每条是 `direct`、代理集
 
 ```
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/direct-lan.list, tag=direct-lan, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/direct-personal.list, tag=direct-personal, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/telegram-proxy.list, tag=telegram-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/direct-cn-majors.list, tag=direct-cn-majors, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/proxy-cn-overseas.list, tag=proxy-cn-overseas, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/douyin-cn-direct.list, tag=douyin-cn-direct, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
@@ -22,7 +24,7 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
 地区集（tiktok / bilibili-sea / bilibili-hmt / iq-intl）把 `force-policy=` 换成你对应地区的策略组名即可，`force-policy` 会覆盖文件内自带的 `proxy`。
 ## 分国家 / 地区单独成集的说明
 
-- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**，只能二选一：平时只启用大陆直连集；要看港澳台限定番时，启用港澳台集并保证它在规则顺序里排在大陆集**前面**（各软件都是先命中者生效 / 靠前优先），此时哔哩哔哩整体走港澳台代理。
+- **哔哩哔哩**拆成三份：中国大陆主站（直连）、东南亚国际版 Bstation（`bilibili.tv`，走东南亚节点）、港澳台限定番剧（走港澳台节点）。港澳台集与大陆集域名**故意重叠**，只能二选一：平时只启用大陆直连集；要看港澳台限定番时，启用港澳台集并保证它在规则顺序里排在大大陆集**前面**（各软件都是先命中者生效 / 靠前优先），此时哔哩哔哩整体走港澳台代理。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
 
@@ -50,6 +52,62 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
   - `ip6-cidr, ::1/128, direct`
   - `ip6-cidr, fc00::/7, direct`
   - `ip6-cidr, fe80::/10, direct`
+
+### direct-personal.list
+
+- 走法：直连 DIRECT
+- 用途：Seven 个人直连域名（自有服务 / Emby 线路等，从现有直连集迁移）
+- 规则数：16
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/direct-personal.list`
+- 全部规则：
+  - `host-suffix, 7star.eu.cc, direct`
+  - `host-suffix, taoiptv.com, direct`
+  - `host-suffix, challenges.cloudflare.com, direct`
+  - `host-suffix, dx1.vemby01.de, direct`
+  - `host-suffix, emby.bbong9.cn, direct`
+  - `host-suffix, www.yuntv.de, direct`
+  - `host-suffix, tg.843003.xyz, direct`
+  - `host-suffix, apple.com, direct`
+  - `host-suffix, emos.xzy.qzz.io, direct`
+  - `host-suffix, emby.930407.xyz, direct`
+  - `host-suffix, emby.taotu.ink, direct`
+  - `host-suffix, saodu6.top, direct`
+  - `host-suffix, ct.emby-rp.ccwu.cc, direct`
+  - `host-suffix, frp-sea.com, direct`
+  - `host-suffix, dsh.930407.xyz, direct`
+  - `host-suffix, fd.808.1.cd, direct`
+
+### telegram-proxy.list
+
+- 走法：代理 PROXY（指派到 Telegram 策略组/节点）
+- 用途：Telegram 单独成集，含自加规则 ghostpixel.win、glegram.site、194.221.250.0/24
+- 规则数：24
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/telegram-proxy.list`
+- 全部规则：
+  - `host-suffix, telegram.org, proxy`
+  - `host-suffix, telegram.me, proxy`
+  - `host-suffix, t.me, proxy`
+  - `host-suffix, telesco.pe, proxy`
+  - `host-suffix, telegra.ph, proxy`
+  - `host-suffix, telegram.dog, proxy`
+  - `host-suffix, graph.org, proxy`
+  - `ip-cidr, 91.105.192.0/23, proxy`
+  - `ip-cidr, 91.108.4.0/22, proxy`
+  - `ip-cidr, 91.108.8.0/22, proxy`
+  - `ip-cidr, 91.108.12.0/22, proxy`
+  - `ip-cidr, 91.108.16.0/22, proxy`
+  - `ip-cidr, 91.108.20.0/22, proxy`
+  - `ip-cidr, 91.108.56.0/22, proxy`
+  - `ip-cidr, 95.161.64.0/20, proxy`
+  - `ip-cidr, 149.154.160.0/20, proxy`
+  - `ip-cidr, 185.76.151.0/24, proxy`
+  - `ip6-cidr, 2001:b28:f23c::/47, proxy`
+  - `ip6-cidr, 2001:b28:f23d::/48, proxy`
+  - `ip6-cidr, 2001:b28:f23f::/48, proxy`
+  - `ip6-cidr, 2001:67c:4e8::/48, proxy`
+  - `host-suffix, ghostpixel.win, proxy`
+  - `host-suffix, glegram.site, proxy`
+  - `ip-cidr, 194.221.250.0/24, proxy`
 
 ### direct-cn-majors.list
 

@@ -1,0 +1,23 @@
+# Seven Personal Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in QuantumultX).
+# Migrated 2026-12-06 from Seven's existing Anywhere "Direct" set (screenshots):
+# own services, Emby lines and self-hosted domains. Kept verbatim as domain
+# suffixes - note www.yuntv.de only matches that host and its subdomains,
+# not the yuntv.de root.
+
+host-suffix, 7star.eu.cc, direct
+host-suffix, taoiptv.com, direct
+host-suffix, challenges.cloudflare.com, direct
+host-suffix, dx1.vemby01.de, direct
+host-suffix, emby.bbong9.cn, direct
+host-suffix, www.yuntv.de, direct
+host-suffix, tg.843003.xyz, direct
+host-suffix, apple.com, direct
+host-suffix, emos.xzy.qzz.io, direct
+host-suffix, emby.930407.xyz, direct
+host-suffix, emby.taotu.ink, direct
+host-suffix, saodu6.top, direct
+host-suffix, ct.emby-rp.ccwu.cc, direct
+host-suffix, frp-sea.com, direct
+host-suffix, dsh.930407.xyz, direct
+host-suffix, fd.808.1.cd, direct

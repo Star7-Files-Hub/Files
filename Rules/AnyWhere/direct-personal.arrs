@@ -1,0 +1,23 @@
+# Seven's personal direct domains -> DIRECT
+# Migrated 2026-12-06 from Seven's existing Anywhere "Direct" set (screenshots):
+# own services, Emby lines and self-hosted domains. Kept verbatim as domain
+# suffixes - note www.yuntv.de only matches that host and its subdomains,
+# not the yuntv.de root.
+name = Seven Personal Direct
+routing = 1
+2, 7star.eu.cc
+2, taoiptv.com
+2, challenges.cloudflare.com
+2, dx1.vemby01.de
+2, emby.bbong9.cn
+2, www.yuntv.de
+2, tg.843003.xyz
+2, apple.com
+2, emos.xzy.qzz.io
+2, emby.930407.xyz
+2, emby.taotu.ink
+2, saodu6.top
+2, ct.emby-rp.ccwu.cc
+2, frp-sea.com
+2, dsh.930407.xyz
+2, fd.808.1.cd

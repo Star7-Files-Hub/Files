@@ -1,0 +1,23 @@
+# Seven Personal Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in Shadowrocket).
+# Migrated 2026-12-06 from Seven's existing Anywhere "Direct" set (screenshots):
+# own services, Emby lines and self-hosted domains. Kept verbatim as domain
+# suffixes - note www.yuntv.de only matches that host and its subdomains,
+# not the yuntv.de root.
+
+DOMAIN-SUFFIX,7star.eu.cc
+DOMAIN-SUFFIX,taoiptv.com
+DOMAIN-SUFFIX,challenges.cloudflare.com
+DOMAIN-SUFFIX,dx1.vemby01.de
+DOMAIN-SUFFIX,emby.bbong9.cn
+DOMAIN-SUFFIX,www.yuntv.de
+DOMAIN-SUFFIX,tg.843003.xyz
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,emos.xzy.qzz.io
+DOMAIN-SUFFIX,emby.930407.xyz
+DOMAIN-SUFFIX,emby.taotu.ink
+DOMAIN-SUFFIX,saodu6.top
+DOMAIN-SUFFIX,ct.emby-rp.ccwu.cc
+DOMAIN-SUFFIX,frp-sea.com
+DOMAIN-SUFFIX,dsh.930407.xyz
+DOMAIN-SUFFIX,fd.808.1.cd

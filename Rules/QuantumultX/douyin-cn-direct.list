@@ -1,0 +1,11 @@
+# Douyin CN Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in QuantumultX).
+# Shared ByteDance domestic infrastructure (snssdk.com, pstatp.com, byteimg.com)
+# stays in direct-cn-majors.arrs.
+
+host-suffix, douyin.com, direct
+host-suffix, douyincdn.com, direct
+host-suffix, douyinpic.com, direct
+host-suffix, douyinstatic.com, direct
+host-suffix, amemv.com, direct
+host-suffix, iesdouyin.com, direct

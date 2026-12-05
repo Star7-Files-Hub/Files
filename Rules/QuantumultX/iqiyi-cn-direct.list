@@ -1,0 +1,11 @@
+# iQiyi CN Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in QuantumultX).
+# Separate set because iQiyi is region-split: mainland iqiyi.com vs international iq.com.
+
+host-suffix, iqiyi.com, direct
+host-suffix, iqiyi.cn, direct
+host-suffix, qiyi.com, direct
+host-suffix, qiyi.cn, direct
+host-suffix, iqiyipic.com, direct
+host-suffix, ppstream.com, direct
+host-suffix, pps.tv, direct

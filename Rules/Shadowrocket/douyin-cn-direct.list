@@ -1,0 +1,11 @@
+# Douyin CN Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in Shadowrocket).
+# Shared ByteDance domestic infrastructure (snssdk.com, pstatp.com, byteimg.com)
+# stays in direct-cn-majors.arrs.
+
+DOMAIN-SUFFIX,douyin.com
+DOMAIN-SUFFIX,douyincdn.com
+DOMAIN-SUFFIX,douyinpic.com
+DOMAIN-SUFFIX,douyinstatic.com
+DOMAIN-SUFFIX,amemv.com
+DOMAIN-SUFFIX,iesdouyin.com

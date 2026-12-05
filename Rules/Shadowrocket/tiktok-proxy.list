@@ -1,0 +1,23 @@
+# TikTok Proxy
+# Action for the whole set: PROXY (see this folder's README for how to assign it in Shadowrocket).
+# Assign this set in the app to the proxy for the TikTok region you want
+# (e.g. US / JP / SG). TikTok decides its region from the exit IP, so the
+# assigned node IS the region choice - that is why this is a separate set
+# and not part of the generic overseas proxy set.
+
+DOMAIN-SUFFIX,tiktok.com
+DOMAIN-SUFFIX,tiktokv.com
+DOMAIN-SUFFIX,tiktokv.us
+DOMAIN-SUFFIX,tiktokv.eu
+DOMAIN-SUFFIX,tiktokw.eu
+DOMAIN-SUFFIX,tiktokcdn.com
+DOMAIN-SUFFIX,tiktokcdn-us.com
+DOMAIN-SUFFIX,tiktokapis.com
+DOMAIN-SUFFIX,musical.ly
+DOMAIN-SUFFIX,byteoversea.com
+DOMAIN-SUFFIX,ibytedtos.com
+DOMAIN-SUFFIX,bytedance.com
+DOMAIN-SUFFIX,tiktokbusiness.com
+DOMAIN-SUFFIX,tiktokforbusiness.com
+DOMAIN-SUFFIX,tiktokshop.com
+DOMAIN-SUFFIX,tiktokglobalshop.com

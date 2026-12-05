@@ -1,0 +1,6 @@
+# iQ Intl Proxy
+# Action for the whole set: PROXY (see this folder's README for how to assign it in Shadowrocket).
+# Assign this set in the app to a proxy in a region iQ.com serves
+# (Southeast Asia / etc.). iq.com is the international service, iqiyi.com is mainland.
+
+DOMAIN-SUFFIX,iq.com

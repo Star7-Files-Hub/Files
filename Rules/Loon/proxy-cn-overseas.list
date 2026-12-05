@@ -1,0 +1,85 @@
+# Seven CN Overseas Proxy
+# Action for the whole set: PROXY (see this folder's README for how to assign it in Loon).
+# (or a specific proxy/chain). If it stays on Default it falls to the Neutral tier
+# and will LOSE against the Direct set in the User tier, even for deeper suffixes.
+# ---- ByteDance overseas (TikTok is a separate set): Lark / CapCut intl / Lemon8 / PICO / Moonton ----
+# ---- Alibaba / Ant overseas: AliExpress / Alibaba.com intl / Lazada / Daraz / Trendyol ----
+# ---- Tencent overseas: Tencent Cloud intl / Level Infinite / Riot / Supercell / WeTV / JOOX ----
+# Deeper-suffix override: english.ctrip.com sits under direct ctrip.com;
+# this deeper suffix wins ONLY if both sets are in the same (User) tier.
+# ---- PDD overseas: Temu ----
+# ---- JD overseas: Joybuy ----
+# ---- Meituan overseas: Keeta ----
+# ---- Kuaishou overseas: Kwai / SnackVideo ----
+# ---- Didi overseas ----
+# ---- Trip.com group overseas ----
+# ---- Baidu overseas (iQiyi intl is a separate set) ----
+# ---- NetEase overseas publishing ----
+# ---- HoYoverse (miHoYo overseas) ----
+# ---- Xiaomi overseas sub-brand POCO ----
+# ---- SHEIN: cross-border only, no domestic service ----
+
+DOMAIN-SUFFIX,larksuite.com
+DOMAIN-SUFFIX,capcut.com
+DOMAIN-SUFFIX,dreamina.com
+DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,lemon8.com
+DOMAIN-SUFFIX,picoxr.com
+DOMAIN-SUFFIX,pico-interactive.com
+DOMAIN-SUFFIX,moonton.com
+DOMAIN-SUFFIX,mobilelegends.com
+DOMAIN-SUFFIX,aliexpress.com
+DOMAIN-SUFFIX,aliexpress.ru
+DOMAIN-SUFFIX,alibaba.com
+DOMAIN-SUFFIX,alibabacloud.com
+DOMAIN-SUFFIX,lazada.com
+DOMAIN-SUFFIX,lazada.sg
+DOMAIN-SUFFIX,lazada.vn
+DOMAIN-SUFFIX,lazada.co.th
+DOMAIN-SUFFIX,lazada.com.my
+DOMAIN-SUFFIX,lazada.co.id
+DOMAIN-SUFFIX,lazada.com.ph
+DOMAIN-SUFFIX,daraz.com
+DOMAIN-SUFFIX,daraz.pk
+DOMAIN-SUFFIX,daraz.com.bd
+DOMAIN-SUFFIX,daraz.lk
+DOMAIN-SUFFIX,daraz.com.np
+DOMAIN-SUFFIX,trendyol.com
+DOMAIN-SUFFIX,alipayplus.com
+DOMAIN-SUFFIX,worldfirst.com
+DOMAIN-SUFFIX,antom.com
+DOMAIN-SUFFIX,ucweb.com
+DOMAIN-SUFFIX,tencentcloud.com
+DOMAIN-SUFFIX,levelinfinite.com
+DOMAIN-SUFFIX,riotgames.com
+DOMAIN-SUFFIX,leagueoflegends.com
+DOMAIN-SUFFIX,valorant.com
+DOMAIN-SUFFIX,playvalorant.com
+DOMAIN-SUFFIX,supercell.com
+DOMAIN-SUFFIX,miniclip.com
+DOMAIN-SUFFIX,wetv.vip
+DOMAIN-SUFFIX,iflix.com
+DOMAIN-SUFFIX,joox.com
+DOMAIN-SUFFIX,pubgmobile.com
+DOMAIN-SUFFIX,english.ctrip.com
+DOMAIN-SUFFIX,temu.com
+DOMAIN-SUFFIX,joybuy.com
+DOMAIN-SUFFIX,joybuy.de
+DOMAIN-SUFFIX,joybuy.es
+DOMAIN-SUFFIX,joybuy.co.uk
+DOMAIN-SUFFIX,jd.ru
+DOMAIN-SUFFIX,keeta.com
+DOMAIN-SUFFIX,kwai.com
+DOMAIN-SUFFIX,snackvideo.com
+DOMAIN-SUFFIX,didiglobal.com
+DOMAIN-SUFFIX,99app.com
+DOMAIN-SUFFIX,trip.com
+DOMAIN-SUFFIX,skyscanner.com
+DOMAIN-SUFFIX,skyscanner.net
+DOMAIN-SUFFIX,hao123.com
+DOMAIN-SUFFIX,neteasegames.com
+DOMAIN-SUFFIX,hoyoverse.com
+DOMAIN-SUFFIX,hoyolab.com
+DOMAIN-SUFFIX,po.co
+DOMAIN-SUFFIX,shein.com
+DOMAIN-SUFFIX,sheingroup.com

@@ -1,0 +1,241 @@
+# Seven CN Majors Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in QuantumultX).
+# Overseas business of the same groups is in 11-proxy-cn-overseas.arrs - do NOT add it here.
+# One set = one action. Both sets must end up in the User tier (explicit action),
+# otherwise the overseas exceptions will not win. See README-cn-majors.md.
+# ---- Tencent (domestic) ----
+# ---- Alibaba / Ant (domestic) ----
+# ---- ByteDance (domestic only - Douyin and TikTok are separate sets; Lark/CapCut intl are in the overseas proxy set) ----
+# ---- Baidu (domestic, iQiyi is a separate set) ----
+# ---- NetEase (domestic) ----
+# ---- JD (domestic) ----
+# ---- Meituan (domestic) ----
+# ---- Pinduoduo (domestic - Temu is in the proxy set) ----
+# ---- Xiaomi (domestic - mi.com / xiaomi.com are mixed CN+global, see README) ----
+# ---- Kuaishou (domestic - Kwai/SnackVideo are in the proxy set) ----
+# ---- Xiaohongshu / Zhihu / Douban ----
+# ---- Sina / Weibo ----
+# ---- Didi (domestic - DiDi Global is in the proxy set) ----
+# ---- Ctrip group (domestic - Trip.com/Skyscanner are in the proxy set) ----
+# ---- 360 / Sohu / Xunlei / Kingsoft ----
+# ---- miHoYo (domestic - HoYoverse is in the proxy set) ----
+# ---- Huawei / OPPO / vivo (mixed CN+global domains, see README) ----
+# ---- Logistics (domestic) ----
+
+host-suffix, qq.com, direct
+host-suffix, qq.com.cn, direct
+host-suffix, tencent.com, direct
+host-suffix, tencent.cn, direct
+host-suffix, tencent.com.cn, direct
+host-suffix, tencent-cloud.com, direct
+host-suffix, gtimg.com, direct
+host-suffix, gtimg.cn, direct
+host-suffix, gtimg.com.cn, direct
+host-suffix, qpic.cn, direct
+host-suffix, qlogo.cn, direct
+host-suffix, idqqimg.com, direct
+host-suffix, myqcloud.com, direct
+host-suffix, qcloud.com, direct
+host-suffix, qcloudimg.com, direct
+host-suffix, qcloudcdn.com, direct
+host-suffix, cloudbase.cn, direct
+host-suffix, cloudbase.net, direct
+host-suffix, tcloudbase.com, direct
+host-suffix, tcloudbase.net, direct
+host-suffix, dnspod.cn, direct
+host-suffix, dnspod.com, direct
+host-suffix, dns.pub, direct
+host-suffix, foxmail.com, direct
+host-suffix, qqmail.com, direct
+host-suffix, wechat.com, direct
+host-suffix, weixin.com, direct
+host-suffix, servicewechat.com, direct
+host-suffix, tenpay.com, direct
+host-suffix, wechatpay.com, direct
+host-suffix, wechatpay.cn, direct
+host-suffix, weiyun.com, direct
+host-suffix, myapp.com, direct
+host-suffix, yingyongbao.com, direct
+host-suffix, sogou.com, direct
+host-suffix, huya.com, direct
+host-suffix, douyu.com, direct
+host-suffix, douyu.tv, direct
+host-suffix, qidian.com, direct
+host-suffix, qidian.cn, direct
+host-suffix, yuewen.com, direct
+host-suffix, kugou.com, direct
+host-suffix, kuwo.cn, direct
+host-suffix, taobao.com, direct
+host-suffix, tmall.com, direct
+host-suffix, tmall.cn, direct
+host-suffix, 1688.com, direct
+host-suffix, aliyun.com, direct
+host-suffix, aliyuncs.com, direct
+host-suffix, alikunlun.com, direct
+host-suffix, alicdn.com, direct
+host-suffix, taobaocdn.com, direct
+host-suffix, mmstat.com, direct
+host-suffix, tanx.com, direct
+host-suffix, alimama.com, direct
+host-suffix, alipay.com, direct
+host-suffix, alipay.cn, direct
+host-suffix, antfin.com, direct
+host-suffix, zhifubao.com, direct
+host-suffix, amap.com, direct
+host-suffix, autonavi.com, direct
+host-suffix, ele.me, direct
+host-suffix, eleme.cn, direct
+host-suffix, youku.com, direct
+host-suffix, youku.cn, direct
+host-suffix, tudou.com, direct
+host-suffix, dingtalk.com, direct
+host-suffix, cainiao.com, direct
+host-suffix, xiami.com, direct
+host-suffix, xiami.net, direct
+host-suffix, uc.cn, direct
+host-suffix, quark.cn, direct
+host-suffix, qianwen.com, direct
+host-suffix, aliyundrive.com, direct
+host-suffix, alipan.com, direct
+host-suffix, goofish.com, direct
+host-suffix, idlefish.com, direct
+host-suffix, damai.cn, direct
+host-suffix, taopiaopiao.com, direct
+host-suffix, fliggy.com, direct
+host-suffix, umeng.com, direct
+host-suffix, umengcloud.com, direct
+host-suffix, toutiao.com, direct
+host-suffix, toutiaocdn.com, direct
+host-suffix, jinritoutiao.com, direct
+host-suffix, snssdk.com, direct
+host-suffix, pstatp.com, direct
+host-suffix, byteimg.com, direct
+host-suffix, bytecdn.cn, direct
+host-suffix, feishu.cn, direct
+host-suffix, volcengine.com, direct
+host-suffix, volcengine.cn, direct
+host-suffix, volces.com, direct
+host-suffix, jianying.com, direct
+host-suffix, jianying.cn, direct
+host-suffix, coze.cn, direct
+host-suffix, doubao.com, direct
+host-suffix, ixigua.com, direct
+host-suffix, xigua.com, direct
+host-suffix, fanqienovel.com, direct
+host-suffix, dongchedi.com, direct
+host-suffix, huoshan.com, direct
+host-suffix, baidu.com, direct
+host-suffix, baidu.cn, direct
+host-suffix, bdstatic.com, direct
+host-suffix, bdimg.com, direct
+host-suffix, bcebos.com, direct
+host-suffix, baidubce.com, direct
+host-suffix, baidupcs.com, direct
+host-suffix, baiducontent.com, direct
+host-suffix, duxiaoman.com, direct
+host-suffix, baifubao.com, direct
+host-suffix, haokan.com, direct
+host-suffix, 163.com, direct
+host-suffix, 126.com, direct
+host-suffix, 126.net, direct
+host-suffix, 127.net, direct
+host-suffix, netease.com, direct
+host-suffix, netease.cn, direct
+host-suffix, 163yun.com, direct
+host-suffix, youdao.com, direct
+host-suffix, youdao.cn, direct
+host-suffix, ydstatic.com, direct
+host-suffix, lofter.com, direct
+host-suffix, kaola.com, direct
+host-suffix, yanxuan.com, direct
+host-suffix, jd.com, direct
+host-suffix, jd.cn, direct
+host-suffix, jingdong.com, direct
+host-suffix, jdcloud.com, direct
+host-suffix, 360buy.com, direct
+host-suffix, 360buyimg.com, direct
+host-suffix, jdcdn.com, direct
+host-suffix, jdpay.com, direct
+host-suffix, jdh.com, direct
+host-suffix, daojia.com, direct
+host-suffix, meituan.com, direct
+host-suffix, meituan.net, direct
+host-suffix, dianping.com, direct
+host-suffix, maoyan.com, direct
+host-suffix, sankuai.com, direct
+host-suffix, dpfile.com, direct
+host-suffix, pinduoduo.com, direct
+host-suffix, pinduoduo.cn, direct
+host-suffix, yangkeduo.com, direct
+host-suffix, pddpic.com, direct
+host-suffix, xunmeng.com, direct
+host-suffix, xiaomi.com, direct
+host-suffix, xiaomi.cn, direct
+host-suffix, mi.com, direct
+host-suffix, mi.cn, direct
+host-suffix, miui.com, direct
+host-suffix, xiaomi.net, direct
+host-suffix, xiaomiyoupin.com, direct
+host-suffix, duokan.com, direct
+host-suffix, kuaishou.com, direct
+host-suffix, kuaishou.cn, direct
+host-suffix, gifshow.com, direct
+host-suffix, kwai.cn, direct
+host-suffix, yximgs.com, direct
+host-suffix, ksapisrv.com, direct
+host-suffix, acfun.cn, direct
+host-suffix, xiaohongshu.com, direct
+host-suffix, xiaohongshu.cn, direct
+host-suffix, xhscdn.com, direct
+host-suffix, xhslink.com, direct
+host-suffix, zhihu.com, direct
+host-suffix, zhimg.com, direct
+host-suffix, douban.com, direct
+host-suffix, doubanio.com, direct
+host-suffix, weibo.com, direct
+host-suffix, weibo.cn, direct
+host-suffix, weibocdn.com, direct
+host-suffix, sina.com.cn, direct
+host-suffix, sina.cn, direct
+host-suffix, sinaimg.cn, direct
+host-suffix, sinapic.cn, direct
+host-suffix, didichuxing.com, direct
+host-suffix, xiaojukeji.com, direct
+host-suffix, diditaxi.com.cn, direct
+host-suffix, ctrip.com, direct
+host-suffix, ctrip.cn, direct
+host-suffix, qunar.com, direct
+host-suffix, qunar.cn, direct
+host-suffix, c-ctrip.com, direct
+host-suffix, 360.cn, direct
+host-suffix, 360.com, direct
+host-suffix, qihoo.com, direct
+host-suffix, qhimg.com, direct
+host-suffix, qhres.com, direct
+host-suffix, so.com, direct
+host-suffix, sohu.com, direct
+host-suffix, 17173.com, direct
+host-suffix, xunlei.com, direct
+host-suffix, sandai.net, direct
+host-suffix, wps.cn, direct
+host-suffix, kdocs.cn, direct
+host-suffix, kingsoft.com, direct
+host-suffix, mihoyo.com, direct
+host-suffix, yuanshen.com, direct
+host-suffix, bh3.com, direct
+host-suffix, huawei.com, direct
+host-suffix, huaweicloud.com, direct
+host-suffix, myhuaweicloud.com, direct
+host-suffix, vmall.com, direct
+host-suffix, honor.com, direct
+host-suffix, honor.cn, direct
+host-suffix, oppo.com, direct
+host-suffix, oppo.cn, direct
+host-suffix, vivo.com, direct
+host-suffix, vivo.com.cn, direct
+host-suffix, sf-express.com, direct
+host-suffix, sf-express.cn, direct
+host-suffix, zto.cn, direct
+host-suffix, sto.cn, direct
+host-suffix, deppon.com, direct
+host-suffix, jtexpress.cn, direct

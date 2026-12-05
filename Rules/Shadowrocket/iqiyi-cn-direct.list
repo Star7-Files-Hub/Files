@@ -1,0 +1,11 @@
+# iQiyi CN Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in Shadowrocket).
+# Separate set because iQiyi is region-split: mainland iqiyi.com vs international iq.com.
+
+DOMAIN-SUFFIX,iqiyi.com
+DOMAIN-SUFFIX,iqiyi.cn
+DOMAIN-SUFFIX,qiyi.com
+DOMAIN-SUFFIX,qiyi.cn
+DOMAIN-SUFFIX,iqiyipic.com
+DOMAIN-SUFFIX,ppstream.com
+DOMAIN-SUFFIX,pps.tv

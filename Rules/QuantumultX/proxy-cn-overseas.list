@@ -1,0 +1,85 @@
+# Seven CN Overseas Proxy
+# Action for the whole set: PROXY (see this folder's README for how to assign it in QuantumultX).
+# (or a specific proxy/chain). If it stays on Default it falls to the Neutral tier
+# and will LOSE against the Direct set in the User tier, even for deeper suffixes.
+# ---- ByteDance overseas (TikTok is a separate set): Lark / CapCut intl / Lemon8 / PICO / Moonton ----
+# ---- Alibaba / Ant overseas: AliExpress / Alibaba.com intl / Lazada / Daraz / Trendyol ----
+# ---- Tencent overseas: Tencent Cloud intl / Level Infinite / Riot / Supercell / WeTV / JOOX ----
+# Deeper-suffix override: english.ctrip.com sits under direct ctrip.com;
+# this deeper suffix wins ONLY if both sets are in the same (User) tier.
+# ---- PDD overseas: Temu ----
+# ---- JD overseas: Joybuy ----
+# ---- Meituan overseas: Keeta ----
+# ---- Kuaishou overseas: Kwai / SnackVideo ----
+# ---- Didi overseas ----
+# ---- Trip.com group overseas ----
+# ---- Baidu overseas (iQiyi intl is a separate set) ----
+# ---- NetEase overseas publishing ----
+# ---- HoYoverse (miHoYo overseas) ----
+# ---- Xiaomi overseas sub-brand POCO ----
+# ---- SHEIN: cross-border only, no domestic service ----
+
+host-suffix, larksuite.com, proxy
+host-suffix, capcut.com, proxy
+host-suffix, dreamina.com, proxy
+host-suffix, coze.com, proxy
+host-suffix, lemon8.com, proxy
+host-suffix, picoxr.com, proxy
+host-suffix, pico-interactive.com, proxy
+host-suffix, moonton.com, proxy
+host-suffix, mobilelegends.com, proxy
+host-suffix, aliexpress.com, proxy
+host-suffix, aliexpress.ru, proxy
+host-suffix, alibaba.com, proxy
+host-suffix, alibabacloud.com, proxy
+host-suffix, lazada.com, proxy
+host-suffix, lazada.sg, proxy
+host-suffix, lazada.vn, proxy
+host-suffix, lazada.co.th, proxy
+host-suffix, lazada.com.my, proxy
+host-suffix, lazada.co.id, proxy
+host-suffix, lazada.com.ph, proxy
+host-suffix, daraz.com, proxy
+host-suffix, daraz.pk, proxy
+host-suffix, daraz.com.bd, proxy
+host-suffix, daraz.lk, proxy
+host-suffix, daraz.com.np, proxy
+host-suffix, trendyol.com, proxy
+host-suffix, alipayplus.com, proxy
+host-suffix, worldfirst.com, proxy
+host-suffix, antom.com, proxy
+host-suffix, ucweb.com, proxy
+host-suffix, tencentcloud.com, proxy
+host-suffix, levelinfinite.com, proxy
+host-suffix, riotgames.com, proxy
+host-suffix, leagueoflegends.com, proxy
+host-suffix, valorant.com, proxy
+host-suffix, playvalorant.com, proxy
+host-suffix, supercell.com, proxy
+host-suffix, miniclip.com, proxy
+host-suffix, wetv.vip, proxy
+host-suffix, iflix.com, proxy
+host-suffix, joox.com, proxy
+host-suffix, pubgmobile.com, proxy
+host-suffix, english.ctrip.com, proxy
+host-suffix, temu.com, proxy
+host-suffix, joybuy.com, proxy
+host-suffix, joybuy.de, proxy
+host-suffix, joybuy.es, proxy
+host-suffix, joybuy.co.uk, proxy
+host-suffix, jd.ru, proxy
+host-suffix, keeta.com, proxy
+host-suffix, kwai.com, proxy
+host-suffix, snackvideo.com, proxy
+host-suffix, didiglobal.com, proxy
+host-suffix, 99app.com, proxy
+host-suffix, trip.com, proxy
+host-suffix, skyscanner.com, proxy
+host-suffix, skyscanner.net, proxy
+host-suffix, hao123.com, proxy
+host-suffix, neteasegames.com, proxy
+host-suffix, hoyoverse.com, proxy
+host-suffix, hoyolab.com, proxy
+host-suffix, po.co, proxy
+host-suffix, shein.com, proxy
+host-suffix, sheingroup.com, proxy

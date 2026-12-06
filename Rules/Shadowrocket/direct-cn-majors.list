@@ -11,7 +11,6 @@
 # ---- JD (domestic) ----
 # ---- Meituan (domestic) ----
 # ---- Pinduoduo (domestic - Temu is in the proxy set) ----
-# ---- Xiaomi (domestic - mi.com / xiaomi.com are mixed CN+global, see README) ----
 # ---- Kuaishou (domestic - Kwai/SnackVideo are in the proxy set) ----
 # ---- Xiaohongshu / Zhihu / Douban ----
 # ---- Sina / Weibo ----
@@ -169,14 +168,6 @@ DOMAIN-SUFFIX,pinduoduo.cn
 DOMAIN-SUFFIX,yangkeduo.com
 DOMAIN-SUFFIX,pddpic.com
 DOMAIN-SUFFIX,xunmeng.com
-DOMAIN-SUFFIX,xiaomi.com
-DOMAIN-SUFFIX,xiaomi.cn
-DOMAIN-SUFFIX,mi.com
-DOMAIN-SUFFIX,mi.cn
-DOMAIN-SUFFIX,miui.com
-DOMAIN-SUFFIX,xiaomi.net
-DOMAIN-SUFFIX,xiaomiyoupin.com
-DOMAIN-SUFFIX,duokan.com
 DOMAIN-SUFFIX,kuaishou.com
 DOMAIN-SUFFIX,kuaishou.cn
 DOMAIN-SUFFIX,gifshow.com

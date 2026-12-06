@@ -1,6 +1,6 @@
 # Shadowrocket 分流规则（订阅版）
 
-与 `../AnyWhere/` 是同一套逻辑规则集的 Shadowrocket 格式版本，内容保持同步：改规则时五个软件版本一起改。
+与 `../AnyWhere/` 是同一套逻辑规则集的 Shadowrocket 格式版本，内容保持同步：改规则时五个软件版本一起改。国内订阅可用加速前缀 `https://dl.motrix.cloud/` + 下面的 raw 地址。
 
 ## 怎么用
 
@@ -12,6 +12,8 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shad
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/telegram-proxy.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/direct-cn-majors.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/proxy-cn-overseas.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/xiaomi.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/mijia.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/douyin-cn-direct.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/tiktok-proxy.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/bilibili.list,哔哩哔哩
@@ -19,12 +21,13 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shad
 RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/iq-intl-proxy.list,PROXY
 ```
 
-地区集（tiktok / bilibili-sea / bilibili-hmt / iq-intl）把 `PROXY` 换成对应地区的节点/策略组名。
+地区集（tiktok / bilibili / iq-intl）把 `PROXY` 换成对应地区的节点/策略组名。
 ## 分国家 / 地区单独成集的说明
 
 - **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派/换策略组换地区——DIRECT 是大陆版，香港/台湾节点看港澳台限定番，东南亚节点用 Bstation（`bilibili.tv`）。与 ClashMeta 里一个 BiliBili 规则集 + 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致；其他软件里建议同样给它建一个可切换的策略组，订阅时指派到那个组。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
+- **小米 / 米家**：小米系单独成集；米家（Mi Home）再单独一份，域名更具体，两份都是直连。米家账号绑定地区服务器（默认大陆），地区改境外时把米家集换指派到对应地区节点。
 
 ## 每一份规则的声明
 
@@ -110,8 +113,8 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shad
 ### direct-cn-majors.list
 
 - 走法：直连 DIRECT
-- 用途：国内大厂国内业务合集（已剔除单独成集的哔哩哔哩、抖音、爱奇艺）
-- 规则数：217
+- 用途：国内大厂国内业务合集（已剔除单独成集的哔哩哔哩、抖音、爱奇艺、小米、米家）
+- 规则数：209
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/direct-cn-majors.list`
 - 全部规则：
   - `DOMAIN-SUFFIX,qq.com`
@@ -261,14 +264,6 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shad
   - `DOMAIN-SUFFIX,yangkeduo.com`
   - `DOMAIN-SUFFIX,pddpic.com`
   - `DOMAIN-SUFFIX,xunmeng.com`
-  - `DOMAIN-SUFFIX,xiaomi.com`
-  - `DOMAIN-SUFFIX,xiaomi.cn`
-  - `DOMAIN-SUFFIX,mi.com`
-  - `DOMAIN-SUFFIX,mi.cn`
-  - `DOMAIN-SUFFIX,miui.com`
-  - `DOMAIN-SUFFIX,xiaomi.net`
-  - `DOMAIN-SUFFIX,xiaomiyoupin.com`
-  - `DOMAIN-SUFFIX,duokan.com`
   - `DOMAIN-SUFFIX,kuaishou.com`
   - `DOMAIN-SUFFIX,kuaishou.cn`
   - `DOMAIN-SUFFIX,gifshow.com`
@@ -403,6 +398,39 @@ RULE-SET,https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shad
   - `DOMAIN-SUFFIX,po.co`
   - `DOMAIN-SUFFIX,shein.com`
   - `DOMAIN-SUFFIX,sheingroup.com`
+
+### xiaomi.list
+
+- 走法：直连 DIRECT
+- 用途：小米系：手机/MIUI/小米支付/有品（mi.com、xiaomi.com 国内外共用，整体直连）
+- 规则数：12
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/xiaomi.list`
+- 全部规则：
+  - `DOMAIN-SUFFIX,xiaomi.com`
+  - `DOMAIN-SUFFIX,xiaomi.cn`
+  - `DOMAIN-SUFFIX,mi.com`
+  - `DOMAIN-SUFFIX,mi.cn`
+  - `DOMAIN-SUFFIX,miui.com`
+  - `DOMAIN-SUFFIX,xiaomi.net`
+  - `DOMAIN-SUFFIX,xiaomiyoupin.com`
+  - `DOMAIN-SUFFIX,duokan.com`
+  - `DOMAIN-SUFFIX,mi-img.com`
+  - `DOMAIN-SUFFIX,mi-idc.com`
+  - `DOMAIN-SUFFIX,appmifile.com`
+  - `DOMAIN-SUFFIX,mipay.com`
+
+### mijia.list
+
+- 走法：直连 DIRECT
+- 用途：米家 / Mi Home 智能家居（账号地区改境外时换指派到对应地区节点）
+- 规则数：5
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/Shadowrocket/mijia.list`
+- 全部规则：
+  - `DOMAIN-SUFFIX,mijia.com`
+  - `DOMAIN-SUFFIX,mijia.tech`
+  - `DOMAIN-SUFFIX,iot.mi.com`
+  - `DOMAIN-SUFFIX,home.mi.com`
+  - `DOMAIN-SUFFIX,api.io.mi.com`
 
 ### douyin-cn-direct.list
 

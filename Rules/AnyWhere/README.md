@@ -4,7 +4,7 @@
 
 ## 怎么用
 
-用**订阅**方式添加，不要反复导入本地文件：本地导入每次新建一份规则集，订阅刷新则整份替换规则、且保留你在 App 里改的名字和指派。订阅地址就是下面每个文件给出的 raw 链接（路径以 `.arrs` 结尾）。
+用**订阅**方式添加，不要反复导入本地文件：本地导入每次新建一份规则集，订阅刷新则整份替换规则、且保留你在 App 里改的名字和指派。订阅地址就是下面每个文件给出的 raw 链接（路径以 `.arrs` 结尾）。国内可用加速前缀：在 raw 链接前加 `https://dl.motrix.cloud/`，加速失效时去掉前缀用原始 raw 一样有效。
 
 - 文件头 `routing = 1` 的集：首次订阅即为 **DIRECT**，导入后在 App > Routing 确认一遍。
 - 文件头 `routing = 0` 的代理集：`.arrs` 写不了 PROXY，订阅后**必须**在 App > Routing 把它指派为显式 **PROXY** 或指定节点/链，否则它落在 Default / Neutral 层，不会生效、也压不过直连集。
@@ -15,10 +15,35 @@
 - **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派换地区——指派 DIRECT 是大陆版，指派香港/台湾节点看港澳台限定番，指派东南亚节点用 Bstation（`bilibili.tv`）。这与 ClashMeta 配置里一个 BiliBili 规则集 + 一个 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致。域名表按 blackmatrix7 的单份 BiliBili 集，未收其几十个精确 PCDN 主机名（ourdvsss / ksyungslb）和 PROCESS-NAME 条目（Anywhere 不支持）。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独一份走代理。TikTok 按出口 IP 定地区，所以给 TikTok 集指派哪个地区的节点，它就是哪个地区，这就是它不并入境外合集的原因。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
+- **小米 / 米家**：小米系已从直连合集里单独成集；米家（Mi Home）再单独一份，域名比小米集更具体（`iot.mi.com`、`api.io.mi.com` 等），两份都是直连、不冲突。米家账号绑定地区服务器（默认大陆），地区若改境外，把米家集指派换成对应地区节点即可。
 
 ## 每一份规则的声明
 
 以下逐份列出：文件名、集内名称、走法（指派动作）、用途、订阅地址、全部规则。规则类型：`2` = 域名后缀（匹配该域名及全部子域名），`0` = IPv4 CIDR，`1` = IPv6 CIDR，`3` = 域名关键词。本目录暂无关键词规则。
+
+### direct-lan.arrs
+
+- 集内名称：Seven Direct LAN
+- 走法：直连 DIRECT（文件头 routing=1，首次订阅即生效）
+- 用途：局域网 / 私有网段
+- 规则数：13
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-lan.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-lan.arrs`
+- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-lan.arrs`
+- 全部规则：
+  - `2, localhost`（域名后缀）
+  - `2, local`（域名后缀）
+  - `2, home.arpa`（域名后缀）
+  - `2, lan`（域名后缀）
+  - `0, 10.0.0.0/8`（IPv4 CIDR）
+  - `0, 172.16.0.0/12`（IPv4 CIDR）
+  - `0, 192.168.0.0/16`（IPv4 CIDR）
+  - `0, 100.64.0.0/10`（IPv4 CIDR）
+  - `0, 169.254.0.0/16`（IPv4 CIDR）
+  - `0, 127.0.0.0/8`（IPv4 CIDR）
+  - `1, ::1/128`（IPv6 CIDR）
+  - `1, fc00::/7`（IPv6 CIDR）
+  - `1, fe80::/10`（IPv6 CIDR）
 
 ### direct-personal.arrs
 
@@ -27,6 +52,7 @@
 - 用途：Seven 个人直连域名，从他现有 AnyWhere 直连集迁移：自有服务 / Emby 线路等
 - 规则数：16
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-personal.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-personal.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-personal.arrs`
 - 全部规则：
   - `2, 7star.eu.cc`（域名后缀）
@@ -53,6 +79,7 @@
 - 用途：Telegram 单独成集，含 Seven 自加的 ghostpixel.win、glegram.site、194.221.250.0/24
 - 规则数：24
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/telegram-proxy.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/telegram-proxy.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/telegram-proxy.arrs`
 - 全部规则：
   - `2, telegram.org`（域名后缀）
@@ -80,36 +107,14 @@
   - `2, glegram.site`（域名后缀）
   - `0, 194.221.250.0/24`（IPv4 CIDR）
 
-### direct-lan.arrs
-
-- 集内名称：Seven Direct LAN
-- 走法：直连 DIRECT（文件头 routing=1，首次订阅即生效）
-- 用途：局域网 / 私有网段
-- 规则数：13
-- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-lan.arrs`
-- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-lan.arrs`
-- 全部规则：
-  - `2, localhost`（域名后缀）
-  - `2, local`（域名后缀）
-  - `2, home.arpa`（域名后缀）
-  - `2, lan`（域名后缀）
-  - `0, 10.0.0.0/8`（IPv4 CIDR）
-  - `0, 172.16.0.0/12`（IPv4 CIDR）
-  - `0, 192.168.0.0/16`（IPv4 CIDR）
-  - `0, 100.64.0.0/10`（IPv4 CIDR）
-  - `0, 169.254.0.0/16`（IPv4 CIDR）
-  - `0, 127.0.0.0/8`（IPv4 CIDR）
-  - `1, ::1/128`（IPv6 CIDR）
-  - `1, fc00::/7`（IPv6 CIDR）
-  - `1, fe80::/10`（IPv6 CIDR）
-
 ### direct-cn-majors.arrs
 
 - 集内名称：Seven CN Majors Direct
 - 走法：直连 DIRECT（routing=1）
-- 用途：国内大厂国内业务合集，已剔除单独成集的哔哩哔哩、抖音、爱奇艺
-- 规则数：217
+- 用途：国内大厂国内业务合集，已剔除单独成集的哔哩哔哩、抖音、爱奇艺、小米、米家
+- 规则数：209
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-cn-majors.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-cn-majors.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/direct-cn-majors.arrs`
 - 全部规则：
   - `2, qq.com`（域名后缀）
@@ -259,14 +264,6 @@
   - `2, yangkeduo.com`（域名后缀）
   - `2, pddpic.com`（域名后缀）
   - `2, xunmeng.com`（域名后缀）
-  - `2, xiaomi.com`（域名后缀）
-  - `2, xiaomi.cn`（域名后缀）
-  - `2, mi.com`（域名后缀）
-  - `2, mi.cn`（域名后缀）
-  - `2, miui.com`（域名后缀）
-  - `2, xiaomi.net`（域名后缀）
-  - `2, xiaomiyoupin.com`（域名后缀）
-  - `2, duokan.com`（域名后缀）
   - `2, kuaishou.com`（域名后缀）
   - `2, kuaishou.cn`（域名后缀）
   - `2, gifshow.com`（域名后缀）
@@ -337,6 +334,7 @@
 - 用途：国内大厂境外业务合集，已剔除单独成集的 TikTok、爱奇艺国际版
 - 规则数：64
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/proxy-cn-overseas.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/proxy-cn-overseas.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/proxy-cn-overseas.arrs`
 - 全部规则：
   - `2, larksuite.com`（域名后缀）
@@ -404,6 +402,45 @@
   - `2, shein.com`（域名后缀）
   - `2, sheingroup.com`（域名后缀）
 
+### xiaomi.arrs
+
+- 集内名称：Xiaomi Direct
+- 走法：直连 DIRECT（routing=1）
+- 用途：小米系单独成集：手机/MIUI/小米支付/有品；mi.com、xiaomi.com 国内外共用域名整体直连
+- 规则数：12
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/xiaomi.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/xiaomi.arrs`
+- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/xiaomi.arrs`
+- 全部规则：
+  - `2, xiaomi.com`（域名后缀）
+  - `2, xiaomi.cn`（域名后缀）
+  - `2, mi.com`（域名后缀）
+  - `2, mi.cn`（域名后缀）
+  - `2, miui.com`（域名后缀）
+  - `2, xiaomi.net`（域名后缀）
+  - `2, xiaomiyoupin.com`（域名后缀）
+  - `2, duokan.com`（域名后缀）
+  - `2, mi-img.com`（域名后缀）
+  - `2, mi-idc.com`（域名后缀）
+  - `2, appmifile.com`（域名后缀）
+  - `2, mipay.com`（域名后缀）
+
+### mijia.arrs
+
+- 集内名称：Mijia Direct
+- 走法：直连 DIRECT（routing=1；账号地区若改到境外，把指派换成对应地区节点即可，域名不变）
+- 用途：米家 / Mi Home 智能家居单独成集
+- 规则数：5
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/mijia.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/mijia.arrs`
+- 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/mijia.arrs`
+- 全部规则：
+  - `2, mijia.com`（域名后缀）
+  - `2, mijia.tech`（域名后缀）
+  - `2, iot.mi.com`（域名后缀）
+  - `2, home.mi.com`（域名后缀）
+  - `2, api.io.mi.com`（域名后缀）
+
 ### douyin-cn-direct.arrs
 
 - 集内名称：Douyin CN Direct
@@ -411,6 +448,7 @@
 - 用途：抖音国内版，与 TikTok 同属字节、走法相反
 - 规则数：6
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/douyin-cn-direct.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/douyin-cn-direct.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/douyin-cn-direct.arrs`
 - 全部规则：
   - `2, douyin.com`（域名后缀）
@@ -427,6 +465,7 @@
 - 用途：TikTok 全部地区
 - 规则数：16
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/tiktok-proxy.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/tiktok-proxy.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/tiktok-proxy.arrs`
 - 全部规则：
   - `2, tiktok.com`（域名后缀）
@@ -453,6 +492,7 @@
 - 用途：哔哩哔哩全域合并集，对应 ClashMeta 的 📺 哔哩哔哩选择组（香港/台湾/DIRECT）
 - 规则数：72
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/bilibili.arrs`
 - 全部规则：
   - `2, bilibili.com`（域名后缀）
@@ -535,6 +575,7 @@
 - 用途：爱奇艺中国大陆
 - 规则数：7
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/iqiyi-cn-direct.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/iqiyi-cn-direct.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/iqiyi-cn-direct.arrs`
 - 全部规则：
   - `2, iqiyi.com`（域名后缀）
@@ -552,10 +593,11 @@
 - 用途：爱奇艺国际版 iQ.com
 - 规则数：1
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/iq-intl-proxy.arrs`
+- 加速订阅地址：`https://dl.motrix.cloud/https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/iq-intl-proxy.arrs`
 - 一键订阅（在装有 Anywhere 的设备上打开）：`anywhere://add-rule-set?link=https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/AnyWhere/iq-intl-proxy.arrs`
 - 全部规则：
   - `2, iq.com`（域名后缀）
 
 ## 没法拆分的情况
 
-国内外共用同一域名的服务（mi.com / xiaomi.com、huawei.com、dingtalk.com、xiaohongshu.com 等）无法按地区或路径拆分，目前收在国内大厂直连集里整体直连，详见各集文件内注释。
+国内外共用同一域名的服务（mi.com / xiaomi.com、huawei.com、dingtalk.com、xiaohongshu.com 等）无法按地区或路径拆分，目前整体直连（小米已单独成集，见上），详见各集文件内注释。

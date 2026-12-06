@@ -1,0 +1,18 @@
+# Xiaomi (phone / MIUI / HyperOS / Xiaomi Pay / Youpin) -> DIRECT
+# Extracted from direct-cn-majors so the Xiaomi family is maintained separately.
+# mi.com / xiaomi.com are mixed CN + global domains and cannot be split by
+# region or path in Anywhere; kept DIRECT as a whole (decided earlier).
+name = Xiaomi Direct
+routing = 1
+2, xiaomi.com
+2, xiaomi.cn
+2, mi.com
+2, mi.cn
+2, miui.com
+2, xiaomi.net
+2, xiaomiyoupin.com
+2, duokan.com
+2, mi-img.com
+2, mi-idc.com
+2, appmifile.com
+2, mipay.com

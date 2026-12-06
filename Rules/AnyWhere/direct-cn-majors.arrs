@@ -160,15 +160,6 @@ routing = 1
 2, yangkeduo.com
 2, pddpic.com
 2, xunmeng.com
-# ---- Xiaomi (domestic - mi.com / xiaomi.com are mixed CN+global, see README) ----
-2, xiaomi.com
-2, xiaomi.cn
-2, mi.com
-2, mi.cn
-2, miui.com
-2, xiaomi.net
-2, xiaomiyoupin.com
-2, duokan.com
 # ---- Kuaishou (domestic - Kwai/SnackVideo are in the proxy set) ----
 2, kuaishou.com
 2, kuaishou.cn

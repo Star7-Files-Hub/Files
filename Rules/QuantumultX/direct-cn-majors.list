@@ -11,7 +11,6 @@
 # ---- JD (domestic) ----
 # ---- Meituan (domestic) ----
 # ---- Pinduoduo (domestic - Temu is in the proxy set) ----
-# ---- Xiaomi (domestic - mi.com / xiaomi.com are mixed CN+global, see README) ----
 # ---- Kuaishou (domestic - Kwai/SnackVideo are in the proxy set) ----
 # ---- Xiaohongshu / Zhihu / Douban ----
 # ---- Sina / Weibo ----
@@ -169,14 +168,6 @@ host-suffix, pinduoduo.cn, direct
 host-suffix, yangkeduo.com, direct
 host-suffix, pddpic.com, direct
 host-suffix, xunmeng.com, direct
-host-suffix, xiaomi.com, direct
-host-suffix, xiaomi.cn, direct
-host-suffix, mi.com, direct
-host-suffix, mi.cn, direct
-host-suffix, miui.com, direct
-host-suffix, xiaomi.net, direct
-host-suffix, xiaomiyoupin.com, direct
-host-suffix, duokan.com, direct
 host-suffix, kuaishou.com, direct
 host-suffix, kuaishou.cn, direct
 host-suffix, gifshow.com, direct

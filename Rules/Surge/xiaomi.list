@@ -1,0 +1,18 @@
+# Xiaomi Direct
+# Action for the whole set: DIRECT (see this folder's README for how to assign it in Surge).
+# Extracted from direct-cn-majors so the Xiaomi family is maintained separately.
+# mi.com / xiaomi.com are mixed CN + global domains and cannot be split by
+# region or path in Anywhere; kept DIRECT as a whole (decided earlier).
+
+DOMAIN-SUFFIX,xiaomi.com
+DOMAIN-SUFFIX,xiaomi.cn
+DOMAIN-SUFFIX,mi.com
+DOMAIN-SUFFIX,mi.cn
+DOMAIN-SUFFIX,miui.com
+DOMAIN-SUFFIX,xiaomi.net
+DOMAIN-SUFFIX,xiaomiyoupin.com
+DOMAIN-SUFFIX,duokan.com
+DOMAIN-SUFFIX,mi-img.com
+DOMAIN-SUFFIX,mi-idc.com
+DOMAIN-SUFFIX,appmifile.com
+DOMAIN-SUFFIX,mipay.com

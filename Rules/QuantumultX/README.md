@@ -1,6 +1,6 @@
 # Quantumult X 分流规则（订阅版）
 
-与 `../AnyWhere/` 是同一套逻辑规则集的 Quantumult X 格式版本，内容保持同步：改规则时五个软件版本一起改。
+与 `../AnyWhere/` 是同一套逻辑规则集的 Quantumult X 格式版本，内容保持同步：改规则时五个软件版本一起改。国内订阅可用加速前缀 `https://dl.motrix.cloud/` + 下面的 raw 地址。
 
 ## 怎么用
 
@@ -12,6 +12,8 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/d
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/telegram-proxy.list, tag=telegram-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/direct-cn-majors.list, tag=direct-cn-majors, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/proxy-cn-overseas.list, tag=proxy-cn-overseas, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/xiaomi.list, tag=xiaomi, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/mijia.list, tag=mijia, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/douyin-cn-direct.list, tag=douyin-cn-direct, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/tiktok-proxy.list, tag=tiktok-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/bilibili.list, tag=bilibili, force-policy=哔哩哔哩, update-interval=86400, opt-parser=false, enabled=true
@@ -19,12 +21,13 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
 https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/iq-intl-proxy.list, tag=iq-intl-proxy, force-policy=proxy, update-interval=86400, opt-parser=false, enabled=true
 ```
 
-地区集（tiktok / bilibili-sea / bilibili-hmt / iq-intl）把 `force-policy=` 换成你对应地区的策略组名即可，`force-policy` 会覆盖文件内自带的 `proxy`。
+地区集（tiktok / bilibili / iq-intl）把 `force-policy=` 换成你对应地区的策略组名即可，`force-policy` 会覆盖文件内自带的 `proxy`。哔哩哔哩集文件内默认写的是 `direct`，靠 `force-policy=哔哩哔哩`（你的可切换组）换地区。
 ## 分国家 / 地区单独成集的说明
 
 - **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派/换策略组换地区——DIRECT 是大陆版，香港/台湾节点看港澳台限定番，东南亚节点用 Bstation（`bilibili.tv`）。与 ClashMeta 里一个 BiliBili 规则集 + 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致；其他软件里建议同样给它建一个可切换的策略组，订阅时指派到那个组。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
+- **小米 / 米家**：小米系单独成集；米家（Mi Home）再单独一份，域名更具体，两份都是直连。米家账号绑定地区服务器（默认大陆），地区改境外时把米家集换指派到对应地区节点。
 
 ## 每一份规则的声明
 
@@ -110,8 +113,8 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
 ### direct-cn-majors.list
 
 - 走法：直连 DIRECT
-- 用途：国内大厂国内业务合集（已剔除单独成集的哔哩哔哩、抖音、爱奇艺）
-- 规则数：217
+- 用途：国内大厂国内业务合集（已剔除单独成集的哔哩哔哩、抖音、爱奇艺、小米、米家）
+- 规则数：209
 - 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/direct-cn-majors.list`
 - 全部规则：
   - `host-suffix, qq.com, direct`
@@ -261,14 +264,6 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
   - `host-suffix, yangkeduo.com, direct`
   - `host-suffix, pddpic.com, direct`
   - `host-suffix, xunmeng.com, direct`
-  - `host-suffix, xiaomi.com, direct`
-  - `host-suffix, xiaomi.cn, direct`
-  - `host-suffix, mi.com, direct`
-  - `host-suffix, mi.cn, direct`
-  - `host-suffix, miui.com, direct`
-  - `host-suffix, xiaomi.net, direct`
-  - `host-suffix, xiaomiyoupin.com, direct`
-  - `host-suffix, duokan.com, direct`
   - `host-suffix, kuaishou.com, direct`
   - `host-suffix, kuaishou.cn, direct`
   - `host-suffix, gifshow.com, direct`
@@ -403,6 +398,39 @@ https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/i
   - `host-suffix, po.co, proxy`
   - `host-suffix, shein.com, proxy`
   - `host-suffix, sheingroup.com, proxy`
+
+### xiaomi.list
+
+- 走法：直连 DIRECT
+- 用途：小米系：手机/MIUI/小米支付/有品（mi.com、xiaomi.com 国内外共用，整体直连）
+- 规则数：12
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/xiaomi.list`
+- 全部规则：
+  - `host-suffix, xiaomi.com, direct`
+  - `host-suffix, xiaomi.cn, direct`
+  - `host-suffix, mi.com, direct`
+  - `host-suffix, mi.cn, direct`
+  - `host-suffix, miui.com, direct`
+  - `host-suffix, xiaomi.net, direct`
+  - `host-suffix, xiaomiyoupin.com, direct`
+  - `host-suffix, duokan.com, direct`
+  - `host-suffix, mi-img.com, direct`
+  - `host-suffix, mi-idc.com, direct`
+  - `host-suffix, appmifile.com, direct`
+  - `host-suffix, mipay.com, direct`
+
+### mijia.list
+
+- 走法：直连 DIRECT
+- 用途：米家 / Mi Home 智能家居（账号地区改境外时换指派到对应地区节点）
+- 规则数：5
+- 订阅地址：`https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/Rules/QuantumultX/mijia.list`
+- 全部规则：
+  - `host-suffix, mijia.com, direct`
+  - `host-suffix, mijia.tech, direct`
+  - `host-suffix, iot.mi.com, direct`
+  - `host-suffix, home.mi.com, direct`
+  - `host-suffix, api.io.mi.com, direct`
 
 ### douyin-cn-direct.list
 

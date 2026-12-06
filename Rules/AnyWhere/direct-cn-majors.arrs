@@ -160,6 +160,25 @@ routing = 1
 2, yangkeduo.com
 2, pddpic.com
 2, xunmeng.com
+# ---- Xiaomi (domestic - mi.com / xiaomi.com are mixed CN+global, see README) ----
+2, xiaomi.com
+2, xiaomi.cn
+2, mi.com
+2, mi.cn
+2, miui.com
+2, xiaomi.net
+2, xiaomiyoupin.com
+2, duokan.com
+2, mi-img.com
+2, mi-idc.com
+2, appmifile.com
+2, mipay.com
+# ---- Mijia / Mi Home (domestic; account region is mainland) ----
+2, mijia.com
+2, mijia.tech
+2, iot.mi.com
+2, home.mi.com
+2, api.io.mi.com
 # ---- Kuaishou (domestic - Kwai/SnackVideo are in the proxy set) ----
 2, kuaishou.com
 2, kuaishou.cn

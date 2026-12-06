@@ -21,10 +21,8 @@
 | `direct-lan` | 直连 DIRECT | 局域网 / 私有网段 | 13 |
 | `direct-personal` | 直连 DIRECT | Seven 个人直连域名（自有服务 / Emby 线路等，从现有直连集迁移） | 16 |
 | `telegram-proxy` | 代理 PROXY（指派到 Telegram 策略组/节点） | Telegram 单独成集，含自加规则 ghostpixel.win、glegram.site、194.221.250.0/24 | 24 |
-| `direct-cn-majors` | 直连 DIRECT | 国内大厂国内业务合集（已剔除单独成集的哔哩哔哩、抖音、爱奇艺、小米、米家） | 209 |
+| `direct-cn-majors` | 直连 DIRECT | 国内大厂国内业务合集（已剔除单独成集的哔哩哔哩、抖音、爱奇艺） | 226 |
 | `proxy-cn-overseas` | 代理 PROXY | 国内大厂境外业务合集（已剔除单独成集的 TikTok、爱奇艺国际版） | 64 |
-| `xiaomi` | 直连 DIRECT | 小米系：手机/MIUI/小米支付/有品（mi.com、xiaomi.com 国内外共用，整体直连） | 12 |
-| `mijia` | 直连 DIRECT | 米家 / Mi Home 智能家居（账号地区改境外时换指派到对应地区节点） | 5 |
 | `douyin-cn-direct` | 直连 DIRECT | 抖音国内版 | 6 |
 | `tiktok-proxy` | 代理 PROXY（指派到目标地区节点） | TikTok 全部地区，节点即地区 | 16 |
 | `bilibili` | 可切换（指派 DIRECT 或地区节点） | 哔哩哔哩全域合并集，换指派即换地区：DIRECT=大陆，港/台节点=港澳台番，东南亚节点=Bstation | 72 |
@@ -36,7 +34,7 @@
 - **哔哩哔哩**不拆分，合并为一份：同一批域名靠换指派/换策略组换地区——DIRECT 是大陆版，香港/台湾节点看港澳台限定番，东南亚节点用 Bstation（`bilibili.tv`）。与 ClashMeta 里一个 BiliBili 规则集 + 📺 哔哩哔哩选择组（香港/台湾/DIRECT）的做法一致；其他软件里建议同样给它建一个可切换的策略组，订阅时指派到那个组。
 - **TikTok / 抖音**拆成两份：抖音国内直连，TikTok 单独走代理。TikTok 按出口 IP 定地区，给 TikTok 集指派哪个地区的节点，它就是哪个地区。
 - **爱奇艺**拆成两份：大陆 `iqiyi.com` 直连，国际版 `iq.com` 单独走代理。
-- **小米 / 米家**：小米系单独成集；米家（Mi Home）再单独一份，域名更具体，两份都是直连。米家账号绑定地区服务器（默认大陆），地区改境外时把米家集换指派到对应地区节点。
+- **小米 / 米家**：不单独成集，直接并入直连合集 `direct-cn-majors`（含米家专属域名）。
 
 ## 没法拆分的情况
 

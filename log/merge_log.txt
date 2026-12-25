@@ -1,5 +1,5 @@
 [fq2.txt] 添加规则：16 条，重复规则：0 条
-[adguard_filter_1.txt] 添加规则：209152 条，重复规则：0 条
+[adguard_filter_1.txt] 添加规则：209336 条，重复规则：0 条
 [adguard_filter_2.txt] 添加规则：8562 条，重复规则：0 条
 [fqnovel-fxxk_ads.txt] 添加规则：43 条，重复规则：7 条
 [qimao-ads.txt] 添加规则：17 条，重复规则：0 条
@@ -7,11 +7,11 @@
 [aiqiyi.txt] 添加规则：17 条，重复规则：0 条
 [genery_rules.txt] 添加规则：6172 条，重复规则：703 条
 [xmlyjsb.txt] 添加规则：4 条，重复规则：6 条
-[dns.txt] 添加规则：42144 条，重复规则：79862 条
+[dns.txt] 添加规则：42145 条，重复规则：79861 条
 [ADgk.txt] 添加规则：8539 条，重复规则：615 条
 [AWAvenue-Ads-Rule-hosts.txt] 添加规则：1956 条，重复规则：0 条
 [rules.txt] 添加规则：164 条，重复规则：150 条
-[bad_apple.txt] 添加规则：5 条，重复规则：0 条
+[bad_apple.txt] 下载失败：503 Server Error: Backend.max_conn reached for url: https://raw.githubusercontent.com/miaoermua/AdguardFilter/main/bad_apple.txt
 [anti-ad.txt] 添加规则：10807 条，重复规则：87644 条
 [whitelist.txt] 添加规则：764 条，重复规则：31 条
 

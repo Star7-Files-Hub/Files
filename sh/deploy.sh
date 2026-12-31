@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 #
-# node-deploy: 一键部署 VLESS-Reality + Snell 节点
+# node-deploy: 一键部署 VLESS-Reality + Snell + AnyTLS + Nowhere + SOCKS5 + MTProto + Tsubasa 节点
 #
 # 特性:
 #   - VLESS-Reality 可选 sing-box（默认）或 Xray 核心
 #   - Snell 使用官方 snell-server（默认 v4.1.1，可选 v5.0.1），兼容 Surge / Stash / Clash.Meta
+#   - Tsubasa 使用官方 tsubasa-tun 服务端（-gateway 网关模式，TUN 全机 VPN，默认 15300 端口 UDP + fake-TCP）
 #   - 交互式菜单 + 完整 CLI 参数，支持同时部署，复用出口 IP/域名，端口各自独立
 #   - 自动生成 UUID / Reality 密钥 / shortId / PSK，自动写入 systemd / OpenRC 服务并启动
 #   - 自动放行 ufw / firewalld / iptables 端口（可用 --no-firewall 关闭）
@@ -37,7 +38,7 @@ set -Eeuo pipefail
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${PATH}"
 
 SCRIPT_NAME="node-deploy"
-SCRIPT_VERSION="1.4.2"
+SCRIPT_VERSION="1.5.0"
 
 # ---------------------------------------------------------------------------
 # 可被环境变量覆盖的路径
@@ -121,6 +122,14 @@ MTG_CONCURRENCY="8192"
 MTG_VERSION="2.2.8"
 MTG_ARCH=""
 
+# Tsubasa（tsubasa-tun 服务端，-gateway 网关模式：TUN 全机 VPN）
+TSUBASA_BIN="${TSUBASA_BIN:-/usr/local/bin/tsubasa-tun}"
+TSUBASA_PORT=""
+TSUBASA_PASSWORD=""
+TSUBASA_TUN_ADDR=""
+TSUBASA_VERSION=""
+TSUBASA_VERSION_FALLBACK="314.03"
+
 # BBR：auto=部署后自动启用（默认），on=--bbr 立即启用，off=--no-bbr 跳过
 BBR_MODE="auto"
 FORCE="false"
@@ -157,6 +166,8 @@ SINGBOX_SERVICE=""
 SNELL_SERVICE=""
 SNELL_SINGBOX_SERVICE=""
 ANYTLS_SERVICE=""
+TSUBASA_CONFIG=""
+TSUBASA_SERVICE=""
 DRY_RUN_DIR=""
 
 # ---------------------------------------------------------------------------
@@ -232,6 +243,7 @@ init_paths() {
     NOWHERE_RUNNER="${DRY_RUN_DIR}/etc/nowhere/run.sh"
     SOCKS_CONFIG="${DRY_RUN_DIR}/etc/sing-box/socks.json"
     MTG_CONFIG="${DRY_RUN_DIR}/etc/mtg/mtg.toml"
+    TSUBASA_CONFIG="${DRY_RUN_DIR}/etc/tsubasa/tun.env"
     if [[ "$INIT_SYSTEM" == "openrc" ]]; then
       XRAY_SERVICE="${DRY_RUN_DIR}/etc/init.d/xray"
       SINGBOX_SERVICE="${DRY_RUN_DIR}/etc/init.d/sing-box"
@@ -241,6 +253,7 @@ init_paths() {
       NOWHERE_SERVICE="${DRY_RUN_DIR}/etc/init.d/nowhere"
       SOCKS_SERVICE="${DRY_RUN_DIR}/etc/init.d/sing-box-socks"
       MTG_SERVICE="${DRY_RUN_DIR}/etc/init.d/mtg"
+      TSUBASA_SERVICE="${DRY_RUN_DIR}/etc/init.d/tsubasa-tun"
     else
       XRAY_SERVICE="${DRY_RUN_DIR}/etc/systemd/system/xray.service"
       SINGBOX_SERVICE="${DRY_RUN_DIR}/etc/systemd/system/sing-box.service"
@@ -250,6 +263,7 @@ init_paths() {
       NOWHERE_SERVICE="${DRY_RUN_DIR}/etc/systemd/system/nowhere.service"
       SOCKS_SERVICE="${DRY_RUN_DIR}/etc/systemd/system/sing-box-socks.service"
       MTG_SERVICE="${DRY_RUN_DIR}/etc/systemd/system/mtg.service"
+      TSUBASA_SERVICE="${DRY_RUN_DIR}/etc/systemd/system/tsubasa-tun.service"
     fi
   else
     CONFIG_DIR="/etc/node-deploy"
@@ -265,6 +279,7 @@ init_paths() {
     NOWHERE_RUNNER="/etc/nowhere/run.sh"
     SOCKS_CONFIG="/etc/sing-box/socks.json"
     MTG_CONFIG="/etc/mtg/mtg.toml"
+    TSUBASA_CONFIG="/etc/tsubasa/tun.env"
     if [[ "$INIT_SYSTEM" == "openrc" ]]; then
       XRAY_SERVICE="/etc/init.d/xray"
       SINGBOX_SERVICE="/etc/init.d/sing-box"
@@ -274,6 +289,7 @@ init_paths() {
       NOWHERE_SERVICE="/etc/init.d/nowhere"
       SOCKS_SERVICE="/etc/init.d/sing-box-socks"
       MTG_SERVICE="/etc/init.d/mtg"
+      TSUBASA_SERVICE="/etc/init.d/tsubasa-tun"
     else
       XRAY_SERVICE="/etc/systemd/system/xray.service"
       SINGBOX_SERVICE="/etc/systemd/system/sing-box.service"
@@ -283,6 +299,7 @@ init_paths() {
       NOWHERE_SERVICE="/etc/systemd/system/nowhere.service"
       SOCKS_SERVICE="/etc/systemd/system/sing-box-socks.service"
       MTG_SERVICE="/etc/systemd/system/mtg.service"
+      TSUBASA_SERVICE="/etc/systemd/system/tsubasa-tun.service"
     fi
   fi
 }
@@ -325,6 +342,10 @@ detect_os() {
   fi
 
   if [[ -z "$PKG_MGR" ]]; then
+    if [[ "$DRY_RUN" == "true" ]]; then
+      warn "未识别到发行版/包管理器（DRY-RUN 继续，不安装依赖）"
+      return 0
+    fi
     die "无法识别的发行版，请手动安装 curl wget unzip tar openssl ca-certificates 后重试"
   fi
 }
@@ -1095,6 +1116,10 @@ save_config() {
     printf 'MTG_FAKETLS_DOMAIN=%q\n' "$MTG_FAKETLS_DOMAIN"
     printf 'MTG_CONCURRENCY=%q\n' "$MTG_CONCURRENCY"
     printf 'MTG_VERSION=%q\n' "$MTG_VERSION"
+    printf 'TSUBASA_PORT=%q\n' "$TSUBASA_PORT"
+    printf 'TSUBASA_PASSWORD=%q\n' "$TSUBASA_PASSWORD"
+    printf 'TSUBASA_TUN_ADDR=%q\n' "$TSUBASA_TUN_ADDR"
+    printf 'TSUBASA_VERSION=%q\n' "$TSUBASA_VERSION"
   } > "$CONFIG_FILE"
   chmod 600 "$CONFIG_FILE" 2>/dev/null || true
 }
@@ -2299,6 +2324,240 @@ deploy_nowhere() {
 }
 
 # ---------------------------------------------------------------------------
+# Tsubasa（tsubasa-tun 服务端，-gateway 网关模式：TUN 全机 VPN）
+# ---------------------------------------------------------------------------
+detect_tsubasa_arch() {
+  case "$ARCH_RAW" in
+    x86_64|amd64) printf 'amd64\n' ;;
+    aarch64|arm64) printf 'arm64\n' ;;
+    *) die "Tsubasa 仅支持 x86_64 / aarch64，当前：$ARCH_RAW" ;;
+  esac
+}
+
+# 网段格式：IPv4/前缀，如 10.9.0.1/24
+validate_tsubasa_tun_addr() {
+  local addr="$1"
+  [[ "$addr" == */* ]] || return 1
+  local ip="${addr%/*}"
+  local prefix="${addr#*/}"
+  is_ipv4 "$ip" || return 1
+  [[ "$prefix" =~ ^[0-9]{1,2}$ ]] || return 1
+  (( prefix >= 1 && prefix <= 32 )) || return 1
+  return 0
+}
+
+# 客户端示例网段：把服务端 tun 地址末段换成 2（若已是 2 则用 3），保留前缀
+tsubasa_client_tun_addr() {
+  local ip="${TSUBASA_TUN_ADDR%/*}" prefix="${TSUBASA_TUN_ADDR#*/}"
+  local last="${ip##*.}" head="${ip%.*}" client_last=2
+  [[ "$last" == "2" ]] && client_last=3
+  printf '%s.%s/%s\n' "$head" "$client_last" "$prefix"
+}
+
+get_latest_tsubasa_version() {
+  local tag=""
+  if command_exists curl; then
+    tag="$(curl -fsSL --connect-timeout 10 --max-time 20 \
+      'https://api.github.com/repos/AFK-in-RL/tsubasa/releases/latest' 2>/dev/null \
+      | grep -m1 '"tag_name"' \
+      | sed -E 's/.*"tag_name": *"([^"]+)".*/\1/' || true)"
+  fi
+  if [[ -z "$tag" ]] && command_exists curl; then
+    tag="$(curl -fsSL --connect-timeout 10 --max-time 20 \
+      'https://gh-proxy.com/https://api.github.com/repos/AFK-in-RL/tsubasa/releases/latest' 2>/dev/null \
+      | grep -m1 '"tag_name"' \
+      | sed -E 's/.*"tag_name": *"([^"]+)".*/\1/' || true)"
+  fi
+  tag="${tag#v}"
+  if [[ -z "$tag" ]]; then
+    tag="$TSUBASA_VERSION_FALLBACK"
+  fi
+  printf '%s\n' "$tag"
+}
+
+# 已安装 tsubasa-tun 的实际版本（取 -version 首行第二列，如 314.03）；未安装或输出异常时为空
+tsubasa_installed_version() {
+  if [[ -x "$TSUBASA_BIN" ]]; then
+    "$TSUBASA_BIN" -version 2>/dev/null | awk 'NR==1 && $1=="tsubasa-tun"{print $2}' || true
+  fi
+}
+
+install_tsubasa() {
+  # 未显式指定版本且已安装：跳过；显式 --tsubasa-version 时照常下载覆盖（与 tsubasactl 行为一致）
+  if [[ -x "$TSUBASA_BIN" && -z "$TSUBASA_VERSION" ]]; then
+    log "已存在 tsubasa-tun：$TSUBASA_BIN（$("$TSUBASA_BIN" -version 2>/dev/null | head -1 || true)）"
+    return 0
+  fi
+  if [[ "$DRY_RUN" == "true" ]]; then
+    log "DRY-RUN: 跳过下载 tsubasa-tun"
+    return 0
+  fi
+
+  local arch version tmp asset url member
+  arch="$(detect_tsubasa_arch)"
+  version="$TSUBASA_VERSION"
+  if [[ -z "$version" || "$version" == "latest" ]]; then
+    version="$(get_latest_tsubasa_version)"
+  fi
+  version="${version#v}"
+
+  log "安装 tsubasa-tun v${version} (${arch})..."
+  tmp="$(mktemp -d)"
+  # release tag 带 v 前缀，产物文件名不带 v
+  asset="tsubasa-${version}-linux-${arch}.tar.gz"
+  url="https://github.com/AFK-in-RL/tsubasa/releases/download/v${version}/${asset}"
+  download "$url" "${tmp}/${asset}"
+  member="$(tar -tzf "${tmp}/${asset}" 2>/dev/null | grep -E '(^|/)tsubasa-tun$' | head -n 1 || true)"
+  if [[ -z "$member" ]]; then
+    rm -rf "$tmp"
+    die "tsubasa-tun 解压失败（压缩包内未找到 tsubasa-tun）"
+  fi
+  tar -xzf "${tmp}/${asset}" -C "$tmp" "$member" || { rm -rf "$tmp"; die "tsubasa-tun 解压失败"; }
+  chmod +x "${tmp}/${member}" 2>/dev/null || true
+  install -m 0755 "${tmp}/${member}" "$TSUBASA_BIN" || { rm -rf "$tmp"; die "tsubasa-tun 安装失败"; }
+  rm -rf "$tmp"
+  [[ -x "$TSUBASA_BIN" ]] || die "tsubasa-tun 不可执行：$TSUBASA_BIN"
+  log "tsubasa-tun 版本：$("$TSUBASA_BIN" -version 2>/dev/null | head -1 || true)"
+}
+
+configure_tsubasa() {
+  log "生成 Tsubasa 配置..."
+  write_file "$TSUBASA_CONFIG" <<EOF
+# Tsubasa (tsubasa-tun) configuration
+# 由 node-deploy 生成；tsubasa-tun.service 通过 EnvironmentFile 读取
+# 密码走 TSUBASA_PASSWORD 环境变量，不出现在命令行 ps 中
+TSUBASA_PASSWORD='$TSUBASA_PASSWORD'
+# -transport auto：同时监听 UDP 与 fake-TCP（同号 TCP）；上游 -transport 默认是 udp，必须显式指定
+TSUBASA_FLAGS='-mode server -listen :${TSUBASA_PORT} -tun-addr ${TSUBASA_TUN_ADDR} -gateway -fec -streams -multi -transport auto'
+EOF
+  chmod 600 "$TSUBASA_CONFIG" 2>/dev/null || true
+}
+
+write_tsubasa_service() {
+  if [[ "$INIT_SYSTEM" == "openrc" ]]; then
+    write_file "$TSUBASA_SERVICE" <<EOF
+#!/sbin/openrc-run
+name="tsubasa-tun"
+description="Tsubasa TUN VPN gateway"
+command="${TSUBASA_BIN}"
+# OpenRC 不会自动读取 EnvironmentFile：在顶层 source 并导出，supervise-daemon 会继承
+if [ -r "${TSUBASA_CONFIG}" ]; then
+    set -a
+    . "${TSUBASA_CONFIG}"
+    set +a
+fi
+command_args="\$TSUBASA_FLAGS"
+pidfile="/run/tsubasa-tun.pid"
+command_background="yes"
+output_log="/var/log/tsubasa-tun.log"
+error_log="/var/log/tsubasa-tun.err"
+supervisor=supervise-daemon
+supervise_daemon_args="--respawn-max 0 --respawn-delay 5"
+
+depend() {
+    need net
+    after firewall
+}
+
+start_pre() {
+    checkpath --directory --mode 0755 /var/log
+    checkpath --directory --mode 0755 /run
+}
+EOF
+    chmod +x "$TSUBASA_SERVICE" 2>/dev/null || true
+    return 0
+  fi
+
+  write_file "$TSUBASA_SERVICE" <<EOF
+[Unit]
+Description=Tsubasa TUN VPN gateway (tsubasa-tun)
+Documentation=https://github.com/AFK-in-RL/tsubasa
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=root
+EnvironmentFile=${TSUBASA_CONFIG}
+ExecStart=${TSUBASA_BIN} \$TSUBASA_FLAGS
+ExecReload=/bin/kill -HUP \$MAINPID
+KillSignal=SIGTERM
+TimeoutStopSec=20s
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=1048576
+# TUN ioctl + ip/iptables/route 管理；CAP_NET_BIND_SERVICE 用于 443 等低端口
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_CHOWN
+DeviceAllow=/dev/net/tun rw
+NoNewPrivileges=yes
+# -gateway 会写 /proc/sys/net/ipv4/ip_forward 并设置 NAT，ProtectKernelTunables 必须关闭
+ProtectKernelTunables=no
+ProtectHome=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
+}
+
+prompt_tsubasa() {
+  if [[ -z "$NODE_ADDRESS" ]]; then
+    local detected
+    detected="$(detect_public_ip)"
+    NODE_ADDRESS="$(prompt_host "节点地址（客户端连接用，域名或 IP）" "$detected")"
+  fi
+  validate_host "$NODE_ADDRESS" || die "节点地址无效：$NODE_ADDRESS"
+  if [[ "$NODE_ADDRESS" == "127.0.0.1" ]]; then
+    warn "未能自动检测公网 IP，当前使用 127.0.0.1；建议用 --address 指定域名或公网 IP"
+  fi
+
+  TSUBASA_PORT="$(prompt_port "Tsubasa 监听端口（UDP + 同号 TCP/fake-TCP）" "${TSUBASA_PORT:-15300}")"
+  [[ -n "$TSUBASA_PASSWORD" ]] || TSUBASA_PASSWORD="$(gen_psk)"
+  TSUBASA_PASSWORD="$(prompt_value "Tsubasa 认证密码（TSUBASA_PASSWORD 环境变量）" "$TSUBASA_PASSWORD")"
+  if [[ -z "$TSUBASA_PASSWORD" || "$TSUBASA_PASSWORD" == *"'"* || "$TSUBASA_PASSWORD" =~ [[:space:]] ]]; then
+    die "Tsubasa 密码不能为空，且不能包含单引号或空白字符"
+  fi
+  TSUBASA_TUN_ADDR="$(prompt_value "Tsubasa 隧道网段（服务端 tun 地址/前缀）" "${TSUBASA_TUN_ADDR:-10.9.0.1/24}")"
+  validate_tsubasa_tun_addr "$TSUBASA_TUN_ADDR" || die "Tsubasa 隧道网段无效：$TSUBASA_TUN_ADDR（应为 IPv4/前缀，如 10.9.0.1/24）"
+  TSUBASA_VERSION="$(prompt_value "Tsubasa 版本（留空=取最新 release）" "${TSUBASA_VERSION:-}")"
+  TSUBASA_VERSION="${TSUBASA_VERSION#v}"
+}
+
+deploy_tsubasa() {
+  if [[ "$DRY_RUN" != "true" && "$INIT_SYSTEM" == "unknown" ]]; then
+    die "未检测到 systemd 或 OpenRC，当前脚本仅支持 systemd / OpenRC 系统"
+  fi
+  ensure_env
+  prompt_tsubasa
+  if [[ "$DRY_RUN" != "true" ]]; then
+    # -gateway 需要 TUN 设备和 iptables/nft 做 NAT 转发
+    if [[ ! -c /dev/net/tun ]] || ! ( : <> /dev/net/tun ) 2>/dev/null; then
+      die "打不开 /dev/net/tun。tsubasa-tun 需要 TUN 设备，容器请在服务商后台开启 TUN/TAP"
+    fi
+    if ! command_exists iptables && ! command_exists nft; then
+      log "Tsubasa 网关转发需要 iptables/nft，先安装 iptables"
+      pkg_install iptables || true
+    fi
+    if ! command_exists iptables && ! command_exists nft; then
+      die "机器上没有 nft 也没有 iptables，Tsubasa 网关模式无法设置 NAT 转发"
+    fi
+  fi
+  # -transport auto 下服务端同时监听 UDP 与 fake-TCP（同号 TCP），两样都要检查
+  ensure_port_available "$TSUBASA_PORT" "Tsubasa" tsubasa-tun
+  ensure_udp_port_available "$TSUBASA_PORT" "Tsubasa" tsubasa-tun
+  install_tsubasa
+  configure_tsubasa
+  write_tsubasa_service
+  service_enable_start tsubasa-tun
+  # 服务端以 -transport auto 同时监听 UDP 与 fake-TCP（同号 TCP），两者都放行
+  open_firewall_port "$TSUBASA_PORT" udp
+  open_firewall_port "$TSUBASA_PORT" tcp
+}
+
+# ---------------------------------------------------------------------------
 # SOCKS5（sing-box socks 入站，独立服务 sing-box-socks）
 # ---------------------------------------------------------------------------
 configure_socks5() {
@@ -2891,6 +3150,7 @@ node_is_configured() {
     nowhere) [[ -n "$NOWHERE_PORT" && -n "$NOWHERE_KEY" ]] ;;
     socks5)  [[ -n "$SOCKS_PORT" && ( "$SOCKS_NO_AUTH" == "true" || ( -n "$SOCKS_USER" && -n "$SOCKS_PASS" ) ) ]] ;;
     mtproto) [[ -n "$MTG_PORT" && -n "$MTG_SECRET" ]] ;;
+    tsubasa) [[ -n "$TSUBASA_PORT" && -n "$TSUBASA_PASSWORD" ]] ;;
     *) return 1 ;;
   esac
 }
@@ -2904,7 +3164,7 @@ show_info() {
   if [[ "$full" == "true" ]]; then
     echo "配置文件 : ${CONFIG_FILE}"
   fi
-  for protocol in vless snell anytls nowhere socks5 mtproto; do
+  for protocol in vless snell anytls nowhere socks5 mtproto tsubasa; do
     if node_is_configured "$protocol"; then
       configured="true"
       break
@@ -3058,6 +3318,24 @@ show_info() {
     fi
   fi
 
+  if node_is_configured tsubasa; then
+    echo
+    info "--- Tsubasa (tsubasa-tun 网关模式) ---"
+    echo "服务       : tsubasa-tun（systemd: tsubasa-tun.service / OpenRC: tsubasa-tun）"
+    echo "端口       : ${TSUBASA_PORT}/udp + ${TSUBASA_PORT}/tcp（-transport auto：同时监听 UDP 与 fake-TCP）"
+    echo "密码       : $TSUBASA_PASSWORD"
+    echo "网段       : ${TSUBASA_TUN_ADDR}"
+    echo "客户端（tsubasa-tun -mode client）命令示例："
+    echo "  TSUBASA_PASSWORD='$TSUBASA_PASSWORD' tsubasa-tun -mode client -server $(format_host_for_url "$NODE_ADDRESS"):${TSUBASA_PORT} -tun-addr $(tsubasa_client_tun_addr) -routes 0.0.0.0/0 -fec -obfs"
+    echo "yamabiko 客户端：服务器填 ${NODE_ADDRESS}，端口 ${TSUBASA_PORT}，密码同上（服务端已带 -streams）"
+    if [[ "$full" == "true" ]]; then
+      local ts_ver
+      ts_ver="$(tsubasa_installed_version)"
+      echo "版本       : ${ts_ver:-${TSUBASA_VERSION:-<自动取最新>}}"
+      echo "配置文件   : ${TSUBASA_CONFIG}"
+    fi
+  fi
+
   if [[ "$full" != "true" ]]; then
     echo
     echo "完整客户端配置 / 二维码：使用 --info-full"
@@ -3185,7 +3463,7 @@ uninstall_all() {
   fi
 
   load_config || true
-  log "停止并卸载 Xray / sing-box / Snell / AnyTLS / Nowhere / SOCKS5 / MTProto..."
+  log "停止并卸载 Xray / sing-box / Snell / AnyTLS / Nowhere / SOCKS5 / MTProto / Tsubasa..."
   service_stop_disable xray
   service_stop_disable sing-box
   service_stop_disable snell
@@ -3194,12 +3472,13 @@ uninstall_all() {
   service_stop_disable nowhere
   service_stop_disable sing-box-socks
   service_stop_disable mtg
+  service_stop_disable tsubasa-tun
 
   rm -f "$XRAY_SERVICE" "$SINGBOX_SERVICE" "$SNELL_SERVICE"
   rm -f "$SNELL_SINGBOX_SERVICE" "$ANYTLS_SERVICE" "$NOWHERE_SERVICE"
-  rm -f "$SOCKS_SERVICE" "$MTG_SERVICE"
-  rm -f "$XRAY_BIN" "$SINGBOX_BIN" "$SNELL_BIN" "$NOWHERE_BIN" "$MTG_BIN"
-  rm -rf /usr/local/etc/xray /etc/sing-box /etc/snell /etc/nowhere /etc/mtg
+  rm -f "$SOCKS_SERVICE" "$MTG_SERVICE" "$TSUBASA_SERVICE"
+  rm -f "$XRAY_BIN" "$SINGBOX_BIN" "$SNELL_BIN" "$NOWHERE_BIN" "$MTG_BIN" "$TSUBASA_BIN"
+  rm -rf /usr/local/etc/xray /etc/sing-box /etc/snell /etc/nowhere /etc/mtg /etc/tsubasa
   rm -rf "$CONFIG_DIR"
   init_reload >/dev/null 2>&1 || true
   log "卸载完成。防火墙规则未自动删除，如有需要请手动清理。"
@@ -3215,10 +3494,10 @@ mode_list() {
       both)         m="vless snell" ;;
       vless-anytls) m="vless anytls" ;;
       all4)         m="vless snell anytls nowhere" ;;
-      all)          m="vless snell anytls nowhere socks5 mtproto" ;;
-      vless|snell|anytls|nowhere|socks5|mtproto) ;;
+      all)          m="vless snell anytls nowhere socks5 mtproto tsubasa" ;;
+      vless|snell|anytls|nowhere|socks5|mtproto|tsubasa) ;;
       "")           continue ;;
-      *)            die "--mode 含未知协议：$m（支持 vless/snell/anytls/nowhere/socks5/mtproto；别名 both/vless-anytls/all4/all；也可用逗号组合）" ;;
+      *)            die "--mode 含未知协议：$m（支持 vless/snell/anytls/nowhere/socks5/mtproto/tsubasa；别名 both/vless-anytls/all4/all；也可用逗号组合）" ;;
     esac
     for p in $m; do
       case " $out " in
@@ -3248,6 +3527,7 @@ deploy_by_mode() {
     nowhere) deploy_nowhere ;;
     socks5)  deploy_socks5 ;;
     mtproto) deploy_mtproto ;;
+    tsubasa) deploy_tsubasa ;;
   esac
 }
 
@@ -3284,14 +3564,15 @@ interactive_menu() {
     echo " 6. 部署/重装 MTProto（Telegram 代理）"
     echo " 7. 同时部署 VLESS-Reality + Snell"
     echo " 8. 同时部署 VLESS-Reality + AnyTLS"
-    echo " 9. 全部部署（VLESS+Snell+AnyTLS+Nowhere+SOCKS5+MTProto）"
+    echo " 9. 全部部署（VLESS+Snell+AnyTLS+Nowhere+SOCKS5+MTProto+Tsubasa）"
     echo "10. 查看节点信息"
     echo "11. 启用 BBR（部署后默认已开启）"
     echo "12. 卸载所有组件"
+    echo "13. 部署/重装 Tsubasa（tsubasa-tun 网关）"
     echo " 0. 退出"
     echo "=================================================="
     local choice=""
-    read -r -p "请选择 [0-12]: " choice || true
+    read -r -p "请选择 [0-13]: " choice || true
     case "$choice" in
       1)
         run_mode_flow vless
@@ -3352,6 +3633,9 @@ interactive_menu() {
           exit 0
         fi
         ;;
+      13)
+        run_mode_flow tsubasa
+        ;;
       0)
         exit 0
         ;;
@@ -3368,7 +3652,7 @@ interactive_menu() {
 usage() {
   cat <<EOF
 ${SCRIPT_NAME} v${SCRIPT_VERSION}
-一键部署 VLESS-Reality / Snell / AnyTLS / Nowhere / SOCKS5 / MTProto 节点
+一键部署 VLESS-Reality / Snell / AnyTLS / Nowhere / SOCKS5 / MTProto / Tsubasa 节点
 
 用法：
   # 一键运行（无需上传）
@@ -3381,10 +3665,10 @@ ${SCRIPT_NAME} v${SCRIPT_VERSION}
 模式：
   -m, --mode <协议[,协议...]>
                                   部署模式，支持逗号组合；协议：vless / snell / anytls /
-                                  nowhere / socks5 / mtproto
+                                  nowhere / socks5 / mtproto / tsubasa
                                   别名：both=VLESS+Snell，vless-anytls=VLESS+AnyTLS，
                                   all4=原来的四种（VLESS+Snell+AnyTLS+Nowhere），
-                                  all=六种全部（含 SOCKS5 与 MTProto）
+                                  all=七种全部（含 SOCKS5、MTProto 与 Tsubasa）
                                   不指定则进入交互菜单
   -a, --address <域名|IP>         客户端连接地址；同时部署时复用
       --core <xray|sing-box>      VLESS-Reality 核心，默认 sing-box
@@ -3450,6 +3734,12 @@ MTProto（mtg v2，Telegram 代理）：
       --mtproto-concurrency <N>   最大并发连接数，默认 8192
       --mtproto-version <版本>    mtg 版本，默认 2.2.8，可写 latest
 
+Tsubasa（tsubasa-tun 服务端，-gateway 网关模式，TUN 全机 VPN）：
+      --tsubasa-port <端口>       监听端口（-transport auto：UDP + 同号 TCP/fake-TCP），默认 15300
+      --tsubasa-password <密码>    认证密码（TSUBASA_PASSWORD 环境变量），默认随机生成
+      --tsubasa-tun-addr <IP/前缀> 服务端隧道网段，默认 10.9.0.1/24
+      --tsubasa-version <版本>    tsubasa-tun 版本（不带 v），默认自动取最新 release（fallback v314.03）；显式指定时即使已安装也会重新下载覆盖
+
 其他：
       --singbox-version <版本>    指定 sing-box 版本；默认自动获取最新
       --bbr                       立即启用 BBR（默认部署后已自动启用）
@@ -3498,11 +3788,15 @@ MTProto（mtg v2，Telegram 代理）：
   # 只部署 MTProto（Telegram 代理，默认 443）
   bash $0 --mode mtproto --address 1.2.3.4 --mtproto-port 443 -y
 
+  # 部署 Tsubasa（tsubasa-tun 网关模式，默认 15300：UDP + fake-TCP 同号 TCP）
+  bash $0 --mode tsubasa --address 1.2.3.4 --tsubasa-port 15300 \\
+    --tsubasa-tun-addr 10.9.0.1/24 -y
+
   # 自由组合：VLESS + SOCKS5 + MTProto
   bash $0 --mode vless,socks5,mtproto --address node.example.com \\
     --vless-port 443 --socks5-port 1080 --mtproto-port 8448 -y
 
-  # 全部部署（六种）
+  # 全部部署（七种）
   bash $0 --mode all --address 1.2.3.4 -y --force
 
   # 兼容旧行为：只部署原来的四种
@@ -3667,6 +3961,18 @@ parse_args() {
       --mtproto-version)
         need_value "$@"
         MTG_VERSION="$2"; shift 2 ;;
+      --tsubasa-port)
+        need_value "$@"
+        TSUBASA_PORT="$2"; shift 2 ;;
+      --tsubasa-password)
+        need_value "$@"
+        TSUBASA_PASSWORD="$2"; shift 2 ;;
+      --tsubasa-tun-addr)
+        need_value "$@"
+        TSUBASA_TUN_ADDR="$2"; shift 2 ;;
+      --tsubasa-version)
+        need_value "$@"
+        TSUBASA_VERSION="$2"; shift 2 ;;
       --singbox-version)
         need_value "$@"
         SINGBOX_VERSION="$2"; shift 2 ;;
@@ -3718,6 +4024,17 @@ parse_args() {
   if [[ -n "$MTG_PORT" ]]; then
     validate_port "$MTG_PORT" || die "--mtproto-port 无效：$MTG_PORT"
   fi
+  if [[ -n "$TSUBASA_PORT" ]]; then
+    validate_port "$TSUBASA_PORT" || die "--tsubasa-port 无效：$TSUBASA_PORT"
+  fi
+  if [[ -n "$TSUBASA_TUN_ADDR" ]]; then
+    validate_tsubasa_tun_addr "$TSUBASA_TUN_ADDR" || die "--tsubasa-tun-addr 无效：$TSUBASA_TUN_ADDR（应为 IPv4/前缀，如 10.9.0.1/24）"
+  fi
+  if [[ -n "$TSUBASA_PASSWORD" ]]; then
+    if [[ "$TSUBASA_PASSWORD" == *"'"* || "$TSUBASA_PASSWORD" =~ [[:space:]] ]]; then
+      die "--tsubasa-password 不能包含单引号或空白字符"
+    fi
+  fi
 
   if [[ -n "$SNELL_ENGINE" ]]; then
     case "$SNELL_ENGINE" in
@@ -3759,6 +4076,7 @@ parse_args() {
 
   SNELL_VERSION="${SNELL_VERSION#v}"
   SINGBOX_VERSION="${SINGBOX_VERSION#v}"
+  TSUBASA_VERSION="${TSUBASA_VERSION#v}"
 
   case "$SNELL_IPV6" in
     true|false) ;;

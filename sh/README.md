@@ -1,6 +1,6 @@
 # node-deploy
 
-一个面向 VPS 的一键部署脚本，支持六种协议：
+一个面向 VPS 的一键部署脚本，支持七种协议：
 
 - **VLESS-Reality**（sing-box 或 Xray 核心）
 - **Snell**（官方 `snell-server` 或 sing-box Snell 入站）
@@ -8,6 +8,7 @@
 - **Nowhere**（官方 Rust Portal，TCP+UDP 同端口）
 - **SOCKS5**（sing-box `socks` 入站，独立服务 `sing-box-socks`）
 - **MTProto**（mtg v2，Telegram 代理，FakeTLS）
+- **Tsubasa**（官方 `tsubasa-tun` 服务端，`-gateway` 网关模式，TUN 全机 VPN，默认 UDP 15300）
 
 可单独部署，也可同时部署。同时部署时复用同一个出口 IP / 域名，**端口分别设置**。
 
@@ -15,6 +16,7 @@
 - 支持 systemd（Debian / Ubuntu / Rocky / Alma 等）和 OpenRC（Alpine）。
 - 默认核心为 **sing-box**；VLESS-Reality 可切换 **Xray**。
 - 官方 Snell 仅支持 glibc；Alpine/musl 上自动改用 sing-box Snell 引擎。
+- Tsubasa 仅支持 Linux **x86_64 / aarch64**，需要 `/dev/net/tun` 和 iptables/nft（gateway 模式会开启 ip_forward + NAT 转发）。
 - 部署完成后**默认自动启用 BBR**（`fq` + `bbr`），内核不支持或容器只读时自动跳过，可用 `--no-bbr` 关闭。
 
 ---
@@ -65,6 +67,7 @@ apk add --no-cache bash
 | Nowhere | ✅ | 官方提供 `nowhere-<arch>-unknown-linux-musl.tar.gz` |
 | SOCKS5 | ✅ | sing-box `socks` 入站，复用同一个 musl 二进制，无额外依赖 |
 | MTProto | ✅ | mtg 官方静态二进制（`mtg-<版本>-linux-<arch>.tar.gz`），不依赖 glibc |
+| Tsubasa | ✅ | 官方 `tsubasa-<版本>-linux-<arch>.tar.gz`（amd64 / arm64），OpenRC 服务脚本由脚本生成；需 `/dev/net/tun` 与 iptables/nft |
 
 在 Alpine 交互菜单里选择官方 Snell 时会提示错误，**按任意键返回菜单**，不会直接退出；只有命令行 `--mode snell --snell-engine official` 才会报错退出。
 
@@ -116,6 +119,19 @@ apk add --no-cache bash
 - 默认并发 8192；`--mtproto-version latest` 表示安装时自动取最新版本。
 - 客户端链接由 `mtg access` 输出，形如 `https://t.me/proxy?server=1.2.3.4&port=443&secret=ee...`，手机点开即可添加。
 
+### Tsubasa：官方 tsubasa-tun 服务端（gateway 网关模式）
+
+- 项目：`https://github.com/AFK-in-RL/tsubasa`，二进制 `/usr/local/bin/tsubasa-tun`，服务名 `tsubasa-tun`，配置 `/etc/tsubasa/tun.env`（权限 600）。
+- 服务端参数：`-mode server -listen :<端口> -tun-addr <网段> -gateway -fec -streams -multi -transport auto`。
+  - `-gateway`：TUN 全机 VPN，进程启动时写 `/proc/sys/net/ipv4/ip_forward` 并设置 iptables NAT，退出时自动回滚。
+  - `-fec`：前向纠错；`-streams`：TCP 走流模式（yamabiko 桌面客户端需要）；`-multi`：支持多设备同时连接。
+  - `-transport auto`：服务端**同时监听 UDP 与 fake-TCP（同号 TCP）**，客户端 UDP 不通时可自动回退 fake-TCP。上游 `-transport` 默认是 `udp`（只监听 UDP），所以脚本显式加 `-transport auto`（auto 隐含 multi）；systemd 单元已带 `CAP_NET_RAW`。
+- 认证密码通过环境变量 `TSUBASA_PASSWORD` 传给 `tsubasa-tun`，不出现在命令行 `ps` 里；脚本随机生成（`gen_psk`），写入 `/etc/tsubasa/tun.env`。
+- 默认端口 **15300**：服务端以 `-transport auto` 同时监听 **UDP 与 fake-TCP（同号 TCP）**，脚本也同时放行该端口的 UDP 和 TCP；部署前会同时检查 TCP 与 UDP 占用。
+- 默认隧道网段 `10.9.0.1/24`（服务端 tun 地址），客户端示例自动使用 `10.9.0.2/24`。
+- 安装时自动取最新 release（tag 形如 `v314.03`，压缩包内文件名不带 `v`：`tsubasa-314.03-linux-amd64.tar.gz`）；GitHub API 不可达时回退到 `v314.03`；可用 `--tsubasa-version` 指定。未指定版本且二进制已存在时跳过下载；显式指定 `--tsubasa-version` 时即使已安装也会重新下载覆盖。
+- 仅支持 Linux x86_64 / aarch64；需要 `/dev/net/tun` 和 iptables/nft。
+
 ---
 
 ## 2. 文件
@@ -151,6 +167,9 @@ apk add --no-cache bash
 | `/usr/local/bin/mtg` | mtg 可执行文件（MTProto，官方静态二进制） |
 | `/etc/mtg/mtg.toml` | mtg 配置（FakeTLS secret、端口、并发） |
 | `/etc/systemd/system/mtg.service` 或 `/etc/init.d/mtg` | MTProto 服务 |
+| `/usr/local/bin/tsubasa-tun` | tsubasa-tun 可执行文件（Tsubasa 服务端） |
+| `/etc/tsubasa/tun.env` | Tsubasa 配置（`TSUBASA_PASSWORD` 密码 + `TSUBASA_FLAGS`），权限 600 |
+| `/etc/systemd/system/tsubasa-tun.service` 或 `/etc/init.d/tsubasa-tun` | Tsubasa 服务（服务名 `tsubasa-tun`） |
 
 ---
 
@@ -167,14 +186,15 @@ apk add --no-cache bash
 6. 部署/重装 MTProto（Telegram 代理）
 7. 同时部署 VLESS-Reality + Snell
 8. 同时部署 VLESS-Reality + AnyTLS
-9. 全部部署（VLESS+Snell+AnyTLS+Nowhere+SOCKS5+MTProto）
+9. 全部部署（VLESS+Snell+AnyTLS+Nowhere+SOCKS5+MTProto+Tsubasa）
 10. 查看节点信息
 11. 启用 BBR（部署后默认已开启）
 12. 卸载所有组件
+13. 部署/重装 Tsubasa（tsubasa-tun 网关）
 0. 退出
 ```
 
-交互模式下会依次询问节点地址、各协议端口、伪装域名/SNI、Snell 引擎与混淆、AnyTLS 安全类型、Nowhere 客户端类型、SOCKS5 用户名密码与 UDP 开关、MTProto 的 FakeTLS 伪装域名与并发数等。
+交互模式下会依次询问节点地址、各协议端口、伪装域名/SNI、Snell 引擎与混淆、AnyTLS 安全类型、Nowhere 客户端类型、SOCKS5 用户名密码与 UDP 开关、MTProto 的 FakeTLS 伪装域名与并发数、Tsubasa 的 UDP 端口 / 密码 / 隧道网段与版本等。
 
 菜单 **10** 和 `--info` 展示所有已保存完整配置的协议，**不再受最后一次部署模式限制**。例如先装 VLESS、再装 MTProto，两个节点都会显示。这里展示的是保存的连接配置，不表示服务一定正在运行，也不扫描其它脚本安装的节点。
 
@@ -303,7 +323,26 @@ sudo bash deploy.sh --mode mtproto --address 1.2.3.4 \
 - `--mtproto-domain` 是 FakeTLS 伪装域名，会编码进 secret；建议用大站域名。
 - 部署完成后及 `--info` 默认输出 `t.me` 一键导入链接；`--info-full` 额外输出 `tg://` 链接和二维码（需 `qrencode`）。
 
-### 4.9 自由组合：VLESS + SOCKS5 + MTProto
+### 4.9 只部署 Tsubasa
+
+```bash
+# 一行跑完（默认 15300 端口：UDP + fake-TCP 同号 TCP，密码随机生成，隧道网段 10.9.0.1/24）
+wget -qO /tmp/node-deploy.sh https://raw.githubusercontent.com/Star7-Files-Hub/Files/main/sh/deploy.sh && sudo bash /tmp/node-deploy.sh --mode tsubasa --address 1.2.3.4 --tsubasa-port 15300 -y
+
+# 本地已有脚本时等价写法（显式指定密码、网段与版本）
+sudo bash deploy.sh --mode tsubasa --address 1.2.3.4 \
+  --tsubasa-port 15300 --tsubasa-password 'YOUR_PASSWORD' \
+  --tsubasa-tun-addr 10.9.0.1/24 --tsubasa-version 314.03
+
+# 版本留空 = 自动取最新 release
+sudo bash deploy.sh --mode tsubasa --address 1.2.3.4 --tsubasa-port 15300
+```
+
+- 服务端以 `-mode server -listen :<端口> -tun-addr <网段> -gateway -fec -streams -multi -transport auto` 运行，`-transport auto` 让服务端同时监听 UDP 与 fake-TCP（同号 TCP），`-gateway` 会接管整机流量（TUN 全机 VPN）。
+- 密码走 `TSUBASA_PASSWORD` 环境变量，写在 `/etc/tsubasa/tun.env`（600），不会出现在 `ps` 命令行里。
+- 需要机器上有 `/dev/net/tun` 和 iptables/nft，否则部署直接报错退出（容器请在服务商后台开启 TUN/TAP）。
+
+### 4.10 自由组合：VLESS + SOCKS5 + MTProto
 
 ```bash
 # 一行跑完：VLESS 占 443，SOCKS5 用 1080，MTProto 用 8448
@@ -323,7 +362,7 @@ sudo bash deploy.sh \
 - `--mode` 支持逗号组合，想要哪几种就写哪几种，顺序无关（`vless,socks5,mtproto` / `mtproto,socks5` 都行）。
 - 同一批部署里 MTProto 的端口和其它协议撞了（例如都想要 443），脚本会自动改用 **8448** 并打印 `WARN`；想固定用别的端口就显式传 `--mtproto-port`。
 
-### 4.10 全部部署，使用默认值
+### 4.11 全部部署，使用默认值
 
 ```bash
 sudo bash deploy.sh --mode all --address 1.2.3.4 -y --force
@@ -331,10 +370,10 @@ sudo bash deploy.sh --mode all --address 1.2.3.4 -y --force
 
 未指定的端口 / 域名 / 密钥会使用脚本默认值或自动生成。
 
-- `--mode all` 现在是**六种全部**（VLESS + Snell + AnyTLS + Nowhere + SOCKS5 + MTProto）。
-- 只想装回原来的四种（不含 SOCKS5 / MTProto）用 `--mode all4`。
+- `--mode all` 现在是**七种全部**（VLESS + Snell + AnyTLS + Nowhere + SOCKS5 + MTProto + Tsubasa）。
+- 只想装回原来的四种（不含 SOCKS5 / MTProto / Tsubasa）用 `--mode all4`。
 
-### 4.11 查看信息 / 卸载 / 启用 BBR
+### 4.12 查看信息 / 卸载 / 启用 BBR
 
 ```bash
 sudo bash deploy.sh --info        # 所有已配置节点，精简输出
@@ -354,10 +393,10 @@ sudo bash deploy.sh --mode all --address 1.2.3.4 -y --no-bbr
 
 ```text
 -m, --mode <协议[,协议...]>      部署模式，支持逗号组合；协议：vless / snell / anytls /
-                                 nowhere / socks5 / mtproto
+                                 nowhere / socks5 / mtproto / tsubasa
                                  别名：both=VLESS+Snell，vless-anytls=VLESS+AnyTLS，
                                  all4=原来的四种（VLESS+Snell+AnyTLS+Nowhere），
-                                 all=六种全部（含 SOCKS5 与 MTProto）
+                                 all=七种全部（含 SOCKS5、MTProto 与 Tsubasa）
                                  不指定则进入交互菜单
 -a, --address <域名|IP>          客户端连接地址；同时部署时复用
     --core <xray|sing-box>       VLESS-Reality 核心，默认 sing-box
@@ -422,6 +461,12 @@ MTProto（mtg v2，Telegram 代理）：
     --mtproto-secret <secret>    自定义 secret（ee 开头 hex 或 base64），默认随机生成
     --mtproto-concurrency <N>    最大并发连接数，默认 8192
     --mtproto-version <版本>     mtg 版本，默认 2.2.8，可写 latest
+
+Tsubasa（tsubasa-tun 服务端，-gateway 网关模式，TUN 全机 VPN）：
+    --tsubasa-port <端口>        监听端口（-transport auto：UDP + 同号 TCP/fake-TCP），默认 15300
+    --tsubasa-password <密码>     认证密码（TSUBASA_PASSWORD 环境变量），默认随机生成
+    --tsubasa-tun-addr <IP/前缀> 服务端隧道网段，默认 10.9.0.1/24
+    --tsubasa-version <版本>     tsubasa-tun 版本（不带 v），默认自动取最新 release（fallback v314.03）；显式指定时即使已安装也会重新下载覆盖
 
 其他：
     --singbox-version <版本>     指定 sing-box 版本；默认自动获取最新
@@ -591,6 +636,27 @@ tg://proxy?server=node.example.com&port=443&secret=ee0123456789abcdef0123456789a
 - 已安装 `qrencode` 时，可以扫 `--info-full` 输出的二维码。
 - `secret` 以 `ee` 开头表示 FakeTLS 模式，伪装域名已经编码在 secret 里，端口和 secret 必须完全照抄。
 
+### 6.8 Tsubasa（tsubasa-tun / yamabiko）
+
+`--info` 默认输出服务、端口、密码、网段和一条 `tsubasa-tun -mode client` 客户端命令示例；`--info-full` 还会输出版本和配置文件路径：
+
+```text
+--- Tsubasa (tsubasa-tun 网关模式) ---
+服务       : tsubasa-tun（systemd: tsubasa-tun.service / OpenRC: tsubasa-tun）
+端口       : 15300/udp + 15300/tcp（-transport auto：同时监听 UDP 与 fake-TCP）
+密码       : YOUR_PASSWORD
+网段       : 10.9.0.1/24
+客户端（tsubasa-tun -mode client）命令示例：
+  TSUBASA_PASSWORD='YOUR_PASSWORD' tsubasa-tun -mode client -server node.example.com:15300 -tun-addr 10.9.0.2/24 -routes 0.0.0.0/0 -fec -obfs
+yamabiko 客户端：服务器填 node.example.com，端口 15300，密码同上（服务端已带 -streams）
+```
+
+- 官方命令行客户端：在客户端机器（Linux，需 root 与 `/dev/net/tun`）准备同版本的 `tsubasa-tun`，执行上面的 `-mode client` 命令即可建立 TUN 全局代理（`-routes 0.0.0.0/0`）；`-tun-addr` 与服务端网段同段且不能与其它设备冲突（默认 `10.9.0.2/24`，多设备依次 `10.9.0.3/24`…）。
+- 桌面客户端 [yamabiko](https://github.com/AFK-in-RL/yamabiko)：服务器填节点地址，端口填 Tsubasa 端口，密码填 `TSUBASA_PASSWORD`；服务端已带 `-streams`，yamabiko 会以流模式传输 TCP。
+- 传输层由服务端 `-transport auto` 决定：**同时监听 UDP 与 fake-TCP（同号 TCP）**，客户端 UDP 不通时会自动回退 fake-TCP；云安全组同样需要放行该端口的 UDP 与 TCP。
+- 节点地址是 IPv6 时，`--info` 里的客户端示例会自动写成 `-server [2001:db8::1]:15300`；`--info-full` 的版本行优先显示已安装 `tsubasa-tun -version` 的实际版本。
+- 密码通过 `TSUBASA_PASSWORD` 环境变量传递（不是命令行参数），客户端命令里也请用同样的写法，避免密码出现在 `ps` 中。
+
 ---
 
 ## 7. 注意事项
@@ -602,7 +668,7 @@ tg://proxy?server=node.example.com&port=443&secret=ee0123456789abcdef0123456789a
 5. **Snell 版本**：官方引擎默认 `4.1.1` 兼容性最好；`5.0.1` 支持 QUIC，但部分旧客户端可能只支持 v4。sing-box 引擎只支持 v5/v6。
 6. **防火墙规则持久化**：iptables 规则可能重启后丢失，建议使用 ufw / firewalld 或自行 `iptables-save`。
 7. **init 系统**：支持 systemd 和 OpenRC（Alpine）。Alpine 上需要先安装 `bash`；sing-box / Nowhere 会自动选择 musl 构建。
-8. **安全**：`/etc/node-deploy/config.env`、`/etc/sing-box/anytls.key`、`/etc/nowhere/nowhere.env` 包含私钥和密钥，权限为 600，请勿泄露。
+8. **安全**：`/etc/node-deploy/config.env`、`/etc/sing-box/anytls.key`、`/etc/nowhere/nowhere.env`、`/etc/tsubasa/tun.env` 包含私钥和密钥，权限为 600，请勿泄露。
 9. **端口占用检测**：部署前会检查端口，并显示占用进程与所属服务，例如 `sing-box(sing-box.service, pid 1234)`。如果占用者正是本次部署要重写并重启的同名服务（重装本脚本，或 incudal 等面板预装的 `sing-box`），脚本会自动接管该端口，不再提示；被其它进程占用时仍会提示，并给出 `systemctl stop <服务>` / `rc-service <服务> stop` 的释放建议，`--force` 可跳过询问。
 10. **BBR 默认开启**：部署完成后会自动写入 `/etc/sysctl.d/99-bbr.conf`（`net.core.default_qdisc = fq`、`net.ipv4.tcp_congestion_control = bbr`）并立即生效；Alpine/OpenRC 不读取 `/etc/sysctl.d`，脚本会额外写入 `/etc/sysctl.conf`，否则重启后可能失效。内核不支持 BBR、或容器内 `/proc/sys` 只读时会自动跳过并提示，不会导致部署失败。不需要时加 `--no-bbr`；`--dry-run` 不修改内核参数。`--uninstall` 不会回滚 BBR 配置，需要手动清理上述文件里的相关行。
 11. **SOCKS5 认证与开放代理风险**：默认是 `socksuser` + 随机密码的用户名密码认证；`--socks5-no-auth` 会关掉认证，等于把服务器变成**开放代理**，任何人都能借你的 IP 上网，很快会被扫描器收录并滥用，进而导致 IP 被封或收到投诉。确实需要免认证时，务必用云厂商安全组 / iptables 只放行你自己的来源 IP。
@@ -611,6 +677,9 @@ tg://proxy?server=node.example.com&port=443&secret=ee0123456789abcdef0123456789a
 14. **MTProto 的滥用与被封风险**：`t.me` 一键导入链接本身就是凭据，转发出去任何人都能用你的服务器做 Telegram 代理；被大量陌生人使用容易触发 Telegram 侧风控或机房滥用投诉。链接只发给自己。发现异常流量需要换 secret 时：重跑部署并显式传 `--mtproto-secret <新值>`（不加这个参数时脚本会**复用**已有 secret，避免让已分发的链接失效），或直接改 `/etc/mtg/mtg.toml` 里的 `secret` 后重启 `mtg`。
 15. **MTProto 伪装域名选择**：`--mtproto-domain` 会被编码进 secret，客户端握手时看到的 TLS SNI 就是它。建议用大站域名（默认 `www.cloudflare.com`），并且**和 VLESS 的 `--vless-sni` 用不同域名**，避免两条链路的 TLS 特征完全一致、被一起识别。
 16. **MTProto 的 443 端口与 VLESS 共用问题**：两者默认都想要 443，同一条 IP 上不能共存。同一批部署时脚本检测到端口冲突会自动把 MTProto 改用 **8448** 并打印 `WARN`；分开部署时请显式传 `--mtproto-port 8448`（或其它空闲端口），否则会因端口被 VLESS 占用而停下询问（`-y` 非交互模式下直接报错退出）。
+17. **Tsubasa 的端口（UDP + fake-TCP）**：服务端以 `-transport auto` 同时监听 **UDP 与 fake-TCP（同号 TCP）**（上游 `-transport` 默认是 `udp`，所以脚本显式加 `-transport auto`），脚本会同时放行该端口的 UDP 和 TCP，部署前也会同时检查 TCP 与 UDP 占用；云厂商安全组也要放行该端口的 UDP 与 TCP。端口被占用时和其它协议一样会停下询问，`--force` 可跳过；`-y` 下直接报错退出。
+18. **Tsubasa 的 TUN 设备要求**：`tsubasa-tun` 需要 `/dev/net/tun`（`CAP_NET_ADMIN`），脚本部署前会检查并实际打开一次；容器（LXC / Docker 等）里默认可能没有，需要在服务商后台开启 TUN/TAP 或给容器加 `--device /dev/net/tun`，否则直接报错退出。仅支持 Linux **x86_64 / aarch64**。
+19. **Tsubasa 的 gateway 模式会开 ip_forward + NAT**：`-gateway` 启动时会把 `/proc/sys/net/ipv4/ip_forward` 置 1 并写入 iptables NAT 规则，退出时自动回滚；因此机器上必须有 `iptables` 或 `nft`（脚本缺 `iptables` 时会尝试安装，两者都没有则报错退出）。systemd 单元里 **`ProtectKernelTunables` 必须保持关闭**（模板已显式写 `ProtectKernelTunables=no`），否则 gateway 无法写 `/proc/sys`。另外 `-streams` 已开启（yamabiko 流模式需要），`-transport auto` 同时监听 UDP 与 fake-TCP（auto 隐含 multi，允许同一密码多设备同时连接），请妥善保管密码。
 
 ---
 
@@ -620,7 +689,7 @@ tg://proxy?server=node.example.com&port=443&secret=ee0123456789abcdef0123456789a
 sudo bash deploy.sh --uninstall
 ```
 
-会停止并删除 Xray / sing-box / Snell / AnyTLS / Nowhere / **SOCKS5（`sing-box-socks`）** / **MTProto（`mtg`）** 的服务、二进制、配置，以及 `/etc/node-deploy`、`/etc/mtg`。防火墙规则不会自动删除。
+会停止并删除 Xray / sing-box / Snell / AnyTLS / Nowhere / **SOCKS5（`sing-box-socks`）** / **MTProto（`mtg`）** / **Tsubasa（`tsubasa-tun`）** 的服务、二进制、配置，以及 `/etc/node-deploy`、`/etc/mtg`、`/etc/tsubasa`、`/usr/local/bin/tsubasa-tun`。防火墙规则不会自动删除。
 
 ---
 
@@ -629,7 +698,7 @@ sudo bash deploy.sh --uninstall
 `--dry-run` 只会在当前目录生成 `dry-run/`，不修改系统：
 
 ```bash
-# 全部六种协议
+# 全部七种协议
 bash deploy.sh --dry-run --mode all --address node.example.com \
   --vless-port 443 --vless-sni www.microsoft.com \
   --snell-engine singbox --snell-port 8443 --snell-obfs http \
@@ -637,10 +706,16 @@ bash deploy.sh --dry-run --mode all --address node.example.com \
   --nowhere-port 2077 --nowhere-client both \
   --socks5-port 1080 \
   --mtproto-port 8448 \
+  --tsubasa-port 15300 \
   --non-interactive
 ```
 
-可以用它检查生成的 JSON / conf / systemd / OpenRC 文件是否符合预期。
+可以用它检查生成的 JSON / conf / systemd / OpenRC 文件是否符合预期。Tsubasa 在 dry-run 下同样会把配置和服务文件写到 `dry-run/` 目录（`dry-run/etc/tsubasa/tun.env`、`dry-run/etc/systemd/system/tsubasa-tun.service` 或 `dry-run/etc/init.d/tsubasa-tun`），跳过二进制下载、TUN/iptables 检查和 systemctl 调用：
+
+```bash
+bash deploy.sh --dry-run --mode tsubasa --address node.example.com \
+  --tsubasa-port 15300 --tsubasa-tun-addr 10.9.0.1/24 --non-interactive
+```
 
 ---
 
